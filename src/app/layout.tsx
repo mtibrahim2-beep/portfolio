@@ -1,64 +1,44 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
-import { person } from "@/content/profile";
-import { siteUrl } from "@/lib/site";
+import { Inter, Manrope } from "next/font/google";
+import { contact } from "@/content/contact";
+import { profile } from "@/content/profile";
+import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const plexSerif = IBM_Plex_Serif({
-  variable: "--font-plex-serif",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  display: "swap",
-});
-
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-const description =
-  "Mohammad Tauhid Ibrahim is a finance professional in Dhaka working across financial reporting, MIS, investor reporting and financial operations at WeGro Technologies.";
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${person.name}, Finance`,
-  description,
-  authors: [{ name: person.name, url: person.linkedin }],
+  title: siteTitle,
+  description: siteDescription,
+  authors: [{ name: profile.name, url: contact.linkedin }],
   alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
     url: "/",
-    title: `${person.name}, Finance`,
-    description,
-    siteName: person.name,
+    title: siteTitle,
+    description: siteDescription,
+    siteName: profile.name,
     locale: "en_US",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${person.name}, Finance`,
-    description,
-  },
+  twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0f1b2d",
-};
+export const viewport: Viewport = { themeColor: "#f7f8f6" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${plexSerif.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}
-    >
-      <body>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${inter.variable} antialiased`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-md bg-navy px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

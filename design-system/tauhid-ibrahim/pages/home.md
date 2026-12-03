@@ -1,38 +1,34 @@
-# Home page overrides (take precedence over MASTER.md)
+# Site design notes (take precedence over MASTER.md)
 
-Generated MASTER.md came from `search.py "personal portfolio finance fintech editorial" --design-system`.
-Kept from it: Swiss grid discipline, IBM Plex Sans for body, trust/authority pattern,
-hover 150–300ms, visible focus, reduced motion, 375/768/1024/1440 checks.
+December 2026 redesign: a corporate finance site with the working parts of a financial
+intelligence tool. Tokens live in `src/app/globals.css`.
 
-Overridden, with reasons:
-- **Palette.** MASTER suggested amber + violet (#F59E0B / #8B5CF6). The brief bans purple and pins
-  navy, emerald, gold and warm off-white. The `--domain color` "Banking/Traditional Finance" row
-  (navy + gold) supports the direction below.
-- **Motion.** MASTER suggested a GSAP stagger on grid items. `--domain ux` "Excessive Motion" says to
-  animate 1–2 key elements per view, and frontend-design asks for one orchestrated moment. So there is
-  one hero sequence and no GSAP.
-- **Charts.** `--domain chart` says to use a stat card under 4 data points, so 100→75 is a stat, not a
-  line chart. The tenure timeline is a CSS bar chart with a text equivalent.
+## Principles
+- **Statements are the visuals.** Charts sit inside financial statements instead of beside them, so
+  each one reads as a document first. No decorative shapes, gradients or stock imagery.
+- **The hero answers the philosophy statement.** Its three views are what happened, why it happened
+  and what comes next.
+- **Navy means analysis.** It is kept for the hero statement, analytical visuals, the simulator, the
+  philosophy section and the footer. Everything else is light.
+- **Motion only answers an action.** The exceptions are the snapshot count-up and the confetti on a
+  completed reconciliation. Both respect reduced motion.
+- **Sample means sample.** Every invented figure is labelled where it appears.
 
-## Tokens (all text pairs ≥ 4.5:1, checked)
+## Colour
 
-| Token | Hex | Use | Contrast |
-|---|---|---|---|
-| ink | #0F1B2D | dark sections | — |
-| ink-2 | #16243A | raised panels on dark | — |
-| ledger | #F3F0E6 | page background | — |
-| graphite | #2E3644 | body text on ledger | 10.66 |
-| muted | #5A6372 | secondary text on ledger | 5.32 |
-| emerald | #1E6A50 | links, positive, primary button | 5.70 |
-| gold-deep | #7D6230 | gold accents on light | 5.03 |
-| loss | #A4483A | negative variance, light | 5.16 |
-| on-ink | #ECE8DD | text on dark | 14.12 |
-| on-ink-muted | #A3ADBD | secondary text on dark | 7.63 |
-| emerald-bright | #5DB08F | positive figures on dark | 6.64 |
-| gold | #C2A066 | totals rule and button on dark | 7.01 |
-| loss-bright | #E08A78 | negative figures on dark | 5.99 (on ink-2) |
+| Token | Hex | Use |
+|---|---|---|
+| navy | #14283F | headings, primary button, analytical panels |
+| blue | #203F5C | secondary surfaces on navy, button hover |
+| emerald | #16866A | status, positive, focus ring |
+| page | #F7F8F6 | page background |
+| gold | #C5A46D | totals and follow-up items on navy; decorative only on light (2.4:1 on white) |
+| slate | #64748B | icons and large text |
+
+The brief's slate and emerald measure 4.47:1 and 4.24:1 on the page background, just short of WCAG
+AA for body text. Small text therefore uses `slate-text` #55657A (5.59:1) and `emerald-text` #0F6B54
+(6.06:1). On navy: `mist` 7.31, `jade` 6.90, `coral` 7.21, gold 6.34.
 
 ## Type
-- Display: IBM Plex Serif 500. It replaced Bodoni Moda (Nov 2026), whose hairline strokes were hard to read on navy. Plex Serif comes from the `--domain typography` "Financial Trust" (IBM Plex) family, so it matches the body and figure faces.
-- Body: IBM Plex Sans 17px, line-height 1.6, max 68ch.
-- Figures: IBM Plex Mono with `font-variant-numeric: tabular-nums`, used only on real numbers.
+Manrope for headings and large figures. Inter for text. Tabular numerals (`.figure`) wherever amounts
+line up in columns.

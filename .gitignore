@@ -44,3 +44,8 @@ next-env.d.ts
 /CV_Mohammad_Tauhid_Ibrahim_.pdf
 .vercel
 .env*
+
+# internal work documents and personal photos: never commit or deploy
+/Tauhid WG Portfolio/
+/Tauhid WG Portfolio.zip
+/WhatsApp Image*

@@ -1,49 +1,45 @@
-import { education } from "@/content/profile";
-import { Section } from "./Section";
+import { education } from "@/content/education";
+import { SectionHeading } from "./SectionHeading";
 
 export function Education() {
   const [degree, ...school] = education;
   return (
-    <Section id="education" title="Education">
-      <article className="border-t border-ink/80 pt-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h3 className="text-[1.5rem] font-semibold leading-snug text-ink">{degree.title}</h3>
-          <p className="figure text-sm text-muted">{degree.period}</p>
-        </div>
-        <p className="mt-1">{degree.school}</p>
-        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-          <span>
-            <span className="figure text-[1.375rem] text-ink">3.71</span>{" "}
-            <span className="text-muted">CGPA</span>
-          </span>
-          <span className="text-emerald-dark">{degree.note}</span>
-        </p>
-        {degree.courses ? (
-          <div className="mt-6">
-            <h4 className="text-sm font-semibold text-ink">Relevant courses</h4>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {degree.courses.map((c) => (
-                <li key={c} className="rounded-[2px] bg-paper px-2.5 py-1 text-sm ring-1 ring-rule">
-                  {c}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-      </article>
-
-      <ul className="mt-10 grid gap-6 sm:grid-cols-2">
-        {school.map((e) => (
-          <li key={e.title} className="border-t border-rule pt-4">
-            <h3 className="font-semibold text-ink">{e.title}</h3>
-            <p className="text-[0.9375rem]">{e.school}</p>
-            <p className="mt-1 text-sm text-muted">
-              <span className="figure">{e.period}</span>, {e.result}
+    <section id="education" aria-labelledby="education-title">
+      <div className="wrap py-section">
+        <SectionHeading id="education-title" title="Education" />
+        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <article className="border-t-2 border-navy pt-6 lg:col-span-7">
+            <p className="figure text-small text-slate-text">{degree.period}</p>
+            <h3 className="mt-1 text-[1.625rem] font-bold leading-tight tracking-[-0.02em]">{degree.title}</h3>
+            <p className="mt-1">{degree.school}</p>
+            <p className="figure mt-4 font-semibold text-emerald-text">
+              {degree.result}, {degree.note}
             </p>
-          </li>
-        ))}
-      </ul>
-
-    </Section>
+            {degree.courses ? (
+              <>
+                <h4 className="mt-7 text-small font-semibold text-navy">Relevant coursework</h4>
+                <ul className="mt-2 grid grid-cols-1 gap-x-8 text-small sm:grid-cols-2">
+                  {degree.courses.map((c) => (
+                    <li key={c} className="border-b border-line py-2">
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+          </article>
+          <ul className="space-y-8 lg:col-span-4 lg:col-start-9">
+            {school.map((e) => (
+              <li key={e.title} className="border-t border-line-strong pt-5">
+                <p className="figure text-small text-slate-text">{e.period}</p>
+                <h3 className="mt-1 text-lg font-bold">{e.title}</h3>
+                <p className="text-small">{e.school}</p>
+                <p className="figure mt-1 text-small font-semibold text-navy">{e.result}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }

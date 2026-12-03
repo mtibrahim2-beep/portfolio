@@ -1,8 +1,15 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/site";
-
-const base = siteUrl;
+import { projects } from "@/content/projects";
+import { contentUpdated, siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: base, lastModified: "2026-11-15", changeFrequency: "monthly", priority: 1 }];
+  return [
+    { url: siteUrl, lastModified: contentUpdated, changeFrequency: "monthly", priority: 1 },
+    ...projects.map((p) => ({
+      url: `${siteUrl}/work/${p.id}`,
+      lastModified: contentUpdated,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
 }

@@ -9,20 +9,25 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run lint
+npm test         # accounting calculations
 ```
 
 ## Where things live
 
 | What | Where |
 |---|---|
-| All site copy and CV facts | `src/content/profile.ts` |
-| Sections | `src/components/` |
-| Colors, fonts, base styles | `src/app/globals.css` |
-| SEO metadata, fonts | `src/app/layout.tsx` |
+| Copy and CV facts, one module per topic | `src/content/` |
+| Reconciliation rules and scenarios | `src/lib/reconciliation.ts` |
+| Sample income statement figures | `src/lib/statement.ts` |
+| Sections and case study visuals | `src/components/` |
+| Case study pages | `src/app/work/[slug]/page.tsx` |
+| Shared reconciliation time (optional Upstash Redis) | `src/app/api/recon/route.ts` |
+| Design tokens | `src/app/globals.css` |
+| SEO title, description, site address | `src/lib/site.ts` |
 | Downloadable CV | `public/Mohammad-Tauhid-Ibrahim-CV.pdf` |
-| Design system notes | `design-system/tauhid-ibrahim/` (`pages/home.md` overrides `MASTER.md`) |
+| Design notes | `design-system/tauhid-ibrahim/pages/home.md` |
 
-To update the site after a CV change: replace the PDF in `public/`, edit `src/content/profile.ts`, and set `siteUpdated` to the current month.
+To update the site after a CV change: replace the PDF in `public/`, edit the modules in `src/content/`, and set `contentUpdated` in `src/lib/site.ts`. Role dates live only in `experience.ts`; case study periods follow from them.
 
 ## Deploy (Vercel)
 

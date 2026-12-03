@@ -48,7 +48,7 @@ export function CountUp({ value, decimals = 0, suffix = "", durationMs = 1400 }:
   }, [armed, inView, value, durationMs]);
 
   return (
-    <span ref={ref} className="figure">
+    <span ref={ref}>
       <span aria-hidden="true">
         {format(display, decimals)}
         {suffix}

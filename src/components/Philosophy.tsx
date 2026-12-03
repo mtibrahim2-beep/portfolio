@@ -2,17 +2,17 @@ import { philosophy } from "@/content/profile";
 
 export function Philosophy() {
   return (
-    <section id="philosophy" aria-labelledby="philosophy-title" className="bg-paper">
-      <div className="mx-auto max-w-[1240px] px-4 py-24 sm:px-8 md:py-32">
-        <h2 id="philosophy-title" className="sr-only">
-          How I think about finance
-        </h2>
-        <blockquote className="lg:ml-[33.333%] lg:pl-8">
-          <p className="display max-w-[28ch] text-[1.75rem] text-ink sm:text-[2.25rem] lg:text-[2.5rem]">
-            {philosophy.statement}
-          </p>
-          <p className="mt-8 max-w-[56ch] text-lg text-graphite">{philosophy.support}</p>
-        </blockquote>
+    <section id="philosophy" aria-labelledby="philosophy-title" className="on-navy">
+      <div className="wrap py-section">
+        <div className="text-gold">
+          <h2 id="philosophy-title" className="text-lg font-semibold">
+            Professional philosophy
+          </h2>
+        </div>
+        <p className="mt-8 max-w-[30ch] font-display text-[clamp(1.75rem,1.1rem+2.9vw,3.5rem)] font-semibold leading-[1.16] tracking-[-0.03em]">
+          {philosophy.statement}
+        </p>
+        <p className="mt-10 max-w-[58ch] text-mist">{philosophy.support}</p>
       </div>
     </section>
   );
