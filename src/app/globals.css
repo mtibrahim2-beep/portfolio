@@ -51,6 +51,8 @@
   --spacing-section: clamp(3rem, 7vw, 6rem);
   --spacing-section-minor: clamp(2.5rem, 5vw, 4.25rem);
   --container-page: 80rem;
+  --spacing-rail: 5rem;
+  --spacing-tabbar: 3.75rem;
 
   /* Shape */
   --radius-sm: 3px;
@@ -73,7 +75,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -83,6 +85,17 @@
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.65;
+    /* Room for the section bar along the bottom, or the rail on the left. */
+    padding-bottom: calc(var(--spacing-tabbar) + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 1.5rem;
+    }
+    body {
+      padding: 0 0 0 var(--spacing-rail);
+    }
   }
 
   h1,

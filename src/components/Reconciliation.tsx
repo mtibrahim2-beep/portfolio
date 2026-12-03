@@ -299,7 +299,7 @@ export function Reconciliation() {
                           aria-pressed={on}
                           aria-disabled={complete || demo !== "off"}
                           onClick={() => choose(item, c.id)}
-                          className={`inline-flex min-h-11 scroll-mb-16 items-center justify-center gap-1 rounded-md border px-1 text-caption font-medium leading-tight transition-colors sm:text-small ${
+                          className={`inline-flex min-h-11 scroll-mb-32 items-center justify-center gap-1 rounded-md border px-1 text-caption font-medium leading-tight transition-colors sm:text-small ${
                             on
                               ? right
                                 ? "border-jade bg-jade text-navy"
@@ -325,7 +325,7 @@ export function Reconciliation() {
           {/* Keeps the running difference in view on small screens, where the statement sits below. */}
           <p
             aria-hidden="true"
-            className="figure sticky bottom-0 -mx-5 flex justify-between gap-4 border-t border-mist/50 bg-blue px-5 py-3 text-small font-semibold sm:-mx-8 sm:px-8 lg:hidden"
+            className="figure sticky bottom-tabbar -mx-5 flex justify-between gap-4 border-t border-mist/50 bg-blue px-5 py-3 text-small font-semibold sm:-mx-8 sm:px-8 lg:hidden"
           >
             <span>Difference {formatAmount(difference)}</span>
             <span className={complete ? "text-jade" : ""}>{complete ? "Reconciled" : `${decided} of ${scenario.items.length} settled`}</span>
@@ -333,7 +333,7 @@ export function Reconciliation() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="rounded-md bg-blue p-4 sm:p-6 lg:sticky lg:top-24">
+          <div className="rounded-md bg-blue p-4 sm:p-6 lg:sticky lg:top-8">
             <div className="space-y-6">
               {side("bank", "Balance per bank statement", "Adjusted bank balance", scenario.bankOpening, bank)}
               {side("book", "Balance per cash book", "Adjusted book balance", scenario.bookOpening, book)}

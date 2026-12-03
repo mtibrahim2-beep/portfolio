@@ -24,7 +24,7 @@ export function Experience() {
     <section id="experience" aria-labelledby="experience-title" className="border-y border-line bg-white">
       <div className="wrap grid grid-cols-1 gap-10 py-section lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-28">
+          <div className="lg:sticky lg:top-16">
             <SectionHeading
               id="experience-title"
               title="Professional experience"

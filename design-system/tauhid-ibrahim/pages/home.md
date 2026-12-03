@@ -12,6 +12,8 @@ intelligence tool. Tokens live in `src/app/globals.css`.
   philosophy section and the footer. Everything else is light.
 - **Motion only answers an action**, including the confetti on a completed reconciliation. It respects
   reduced motion. Figures never count up: a half-finished number is a wrong number.
+- **Navigation is a labelled rail**: left on wide screens, along the bottom on phones and tablets. Icons never
+  appear without their word.
 - **Place him first.** The first screen names the current job, employer and city.
 - **Evidence has an order.** One lead project, two more full case studies, three short entries. Extra
   case study sections appear only when the owner has confirmed the facts.

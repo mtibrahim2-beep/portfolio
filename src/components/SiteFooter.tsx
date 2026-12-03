@@ -4,7 +4,7 @@ import { profile } from "@/content/profile";
 export function SiteFooter() {
   const link = "inline-flex min-h-11 items-center text-mist transition-colors hover:text-white";
   return (
-    <footer className="on-navy text-small">
+    <footer className="on-navy text-small max-lg:border-b max-lg:border-navy-line">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8">
         <div>
           <p className="font-display font-bold">{profile.name}</p>

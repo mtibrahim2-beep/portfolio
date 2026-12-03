@@ -114,7 +114,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </div>
 
           <figure className="min-w-0 lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <div className="overflow-hidden rounded-lg border border-line lg:sticky lg:top-24">
+            <div className="overflow-hidden rounded-lg border border-line lg:sticky lg:top-8">
               <ProjectVisual id={project.id} className="p-4 sm:p-9" />
               <figcaption className="border-t border-line bg-white px-4 py-3 text-caption text-slate-text sm:px-9">
                 {project.caption}
