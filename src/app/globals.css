@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Wide screens with a mouse: the rail shows icons only and opens on hover or keyboard focus. */
+@custom-variant rail (@media (width >= 64rem) and (hover: hover));
+
 /*
  * Design tokens. Rationale and contrast figures: design-system/tauhid-ibrahim/pages/home.md
  * Brand hexes are used as specified. The *-text shades exist because slate and emerald fall just
@@ -51,7 +54,7 @@
   --spacing-section: clamp(3rem, 7vw, 6rem);
   --spacing-section-minor: clamp(2.5rem, 5vw, 4.25rem);
   --container-page: 80rem;
-  --spacing-rail: 5rem;
+  --spacing-rail: 4.5rem;
   --spacing-tabbar: 3.75rem;
 
   /* Shape */

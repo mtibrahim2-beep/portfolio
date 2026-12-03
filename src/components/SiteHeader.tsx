@@ -23,8 +23,13 @@ const navFor: Record<string, string> = {
   philosophy: "contact",
 };
 
+// Text that fades in when the rail opens. It stays in the page for screen readers.
+const reveal =
+  "rail:opacity-0 rail:transition-opacity rail:group-hover/rail:opacity-100 rail:group-has-[:focus-visible]/rail:opacity-100";
+
 /**
- * A navy rail down the left on wide screens. Below that, a slim top bar with the CV, and the same
+ * A navy rail down the left on wide screens: icons only, opening over the page on hover or keyboard
+ * focus. Touch screens cannot hover, so there it keeps small labels. Below that, a slim top bar with the CV, and the same
  * sections in a bar along the bottom. `current` pins the highlighted item away from the homepage.
  */
 export function SiteHeader({ current }: { current?: string }) {
@@ -45,16 +50,16 @@ export function SiteHeader({ current }: { current?: string }) {
   }, [current]);
 
   return (
-    <header className="on-navy sticky top-0 z-50 flex h-14 items-center justify-between px-gutter lg:fixed lg:inset-y-0 lg:left-0 lg:h-auto lg:w-rail lg:flex-col lg:overflow-y-auto lg:px-0 lg:py-5">
+    <header className="group/rail on-navy sticky top-0 z-50 flex h-14 items-center justify-between px-gutter lg:fixed lg:inset-y-0 lg:left-0 lg:h-auto lg:w-rail lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:px-0 lg:py-5 rail:transition-[width,box-shadow] rail:duration-200 rail:hover:w-52 rail:hover:shadow-raised rail:has-[:focus-visible]:w-52">
       <Link
         href="/#top"
         aria-label={`TI, ${profile.shortName}, home`}
-        className="flex min-h-11 items-center font-display text-lg font-bold tracking-[-0.02em] lg:size-11 lg:shrink-0 lg:justify-center lg:rounded-md lg:border lg:border-steel lg:tracking-normal lg:transition-colors lg:hover:border-white"
+        className="flex min-h-11 items-center gap-3 whitespace-nowrap font-display text-lg font-bold tracking-[-0.02em] -outline-offset-4 lg:w-full lg:shrink-0 lg:px-3.5"
       >
-        <span className="lg:hidden">{profile.shortName}</span>
-        <span aria-hidden="true" className="max-lg:hidden">
+        <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-md border border-steel tracking-normal max-lg:hidden">
           TI
         </span>
+        <span className={`lg:hidden rail:inline rail:text-base ${reveal}`}>{profile.shortName}</span>
       </Link>
 
       <nav
@@ -69,10 +74,10 @@ export function SiteHeader({ current }: { current?: string }) {
                 <Link
                   href={`/#${id}`}
                   aria-current={active === id ? "location" : undefined}
-                  className="relative flex h-tabbar flex-col items-center justify-center gap-1 text-[0.75rem] font-medium leading-none text-mist transition-colors -outline-offset-4 before:absolute before:bg-gold before:opacity-0 before:transition-opacity hover:text-white aria-[current]:text-white aria-[current]:before:opacity-100 max-lg:before:inset-x-3 max-lg:before:-top-px max-lg:before:h-0.5 lg:h-16 lg:before:inset-y-3 lg:before:left-0 lg:before:w-0.5 [&[aria-current]>svg]:text-gold"
+                  className="relative flex h-tabbar flex-col items-center justify-center gap-1 text-[0.75rem] font-medium leading-none text-mist transition-colors -outline-offset-4 before:absolute before:bg-gold before:opacity-0 before:transition-opacity hover:text-white aria-[current]:text-white aria-[current]:before:opacity-100 max-lg:before:inset-x-3 max-lg:before:-top-px max-lg:before:h-0.5 lg:h-16 rail:h-13 rail:flex-row rail:justify-start rail:gap-5 rail:whitespace-nowrap rail:pl-[1.6rem] rail:text-small rail:hover:bg-blue lg:before:inset-y-3 lg:before:left-0 lg:before:w-0.5 [&[aria-current]>svg]:text-gold"
                 >
-                  <Icon size={21} strokeWidth={1.75} aria-hidden="true" />
-                  {label}
+                  <Icon size={21} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+                  <span className={reveal}>{label}</span>
                 </Link>
               </li>
             );
@@ -83,11 +88,11 @@ export function SiteHeader({ current }: { current?: string }) {
       <a
         href={contact.cvPath}
         download={contact.cvFileName}
-        className="inline-flex min-h-11 shrink-0 items-center gap-2 text-small font-semibold transition-colors hover:text-gold lg:w-full lg:flex-col lg:justify-center lg:gap-1 lg:py-2 lg:text-[0.75rem] lg:font-medium lg:leading-none"
+        className="inline-flex min-h-11 shrink-0 items-center gap-2 text-small font-semibold transition-colors hover:text-gold lg:w-full lg:flex-col lg:justify-center lg:gap-1 lg:py-2 lg:text-[0.75rem] lg:font-medium lg:leading-none -outline-offset-4 rail:flex-row rail:justify-start rail:gap-5 rail:whitespace-nowrap rail:pl-[1.6rem] rail:text-small"
       >
-        <Download size={18} strokeWidth={1.75} aria-hidden="true" />
-        <span>
-          <span className="lg:sr-only">Download </span>CV
+        <Download size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0 rail:size-[21px]" />
+        <span className={reveal}>
+          <span className="lg:sr-only rail:not-sr-only">Download </span>CV
         </span>
       </a>
     </header>
