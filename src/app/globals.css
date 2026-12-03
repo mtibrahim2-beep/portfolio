@@ -48,7 +48,8 @@
   /* Space: 4px base via --spacing; gutter and section set the page rhythm */
   --spacing: 0.25rem;
   --spacing-gutter: clamp(1rem, 4vw, 2.5rem);
-  --spacing-section: clamp(4rem, 7.5vw, 6.5rem);
+  --spacing-section: clamp(3rem, 7vw, 6rem);
+  --spacing-section-minor: clamp(2.5rem, 5vw, 4.25rem);
   --container-page: 80rem;
 
   /* Shape */
@@ -90,6 +91,13 @@
     font-family: var(--font-display);
     color: var(--color-navy);
     text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -183,11 +191,6 @@
   }
   .text-link:hover {
     text-decoration-color: currentColor;
-  }
-
-  .part-time-bar {
-    border: 1px solid var(--color-line-strong);
-    background-image: repeating-linear-gradient(135deg, rgb(133 149 167 / 0.5) 0 2px, transparent 2px 6px);
   }
 
   .bar {

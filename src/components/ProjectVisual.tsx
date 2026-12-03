@@ -58,9 +58,9 @@ function Mis() {
 
 function Board() {
   const now = statement(actual);
-  const vsPlan = variance(actual, budget);
+  const vsBudget = variance(actual, budget);
   const vsPrior = variance(actual, prior);
-  const max = Math.max(...lines.flatMap(({ id }) => [Math.abs(vsPlan[id]), Math.abs(vsPrior[id])]));
+  const max = Math.max(...lines.flatMap(({ id }) => [Math.abs(vsBudget[id]), Math.abs(vsPrior[id])]));
 
   const bar = (v: number) => (
     <div className="flex flex-col items-end gap-1 py-1.5">
@@ -76,7 +76,7 @@ function Board() {
 
   return (
     <>
-      <Heading title="Variance page" note="Sample, BDT thousands" />
+      <Heading title="Variance page" note="Sample quarter, BDT thousands" />
       <table className="figure w-full table-fixed text-caption">
         <thead className="text-mist">
           <tr>
@@ -87,7 +87,7 @@ function Board() {
               Actual
             </th>
             <th scope="col" className="pb-1 pl-3 text-right font-normal">
-              Vs plan
+              Vs budget
             </th>
             <th scope="col" className="pb-1 pl-3 text-right font-normal">
               Vs prior
@@ -101,7 +101,7 @@ function Board() {
                 {label}
               </th>
               <td className="text-right">{fmt(now[id])}</td>
-              <td className="pl-3">{bar(vsPlan[id])}</td>
+              <td className="pl-3">{bar(vsBudget[id])}</td>
               <td className="pl-3">{bar(vsPrior[id])}</td>
             </tr>
           ))}
@@ -142,7 +142,7 @@ function Tenure() {
               </div>
             </div>
             <p className="mt-2 font-semibold">{t.months} months</p>
-            <p className="text-mist">{t.yearly.toFixed(1)}% a year</p>
+            <p className="text-mist">{t.yearly.toFixed(1)}%</p>
           </div>
         ))}
       </div>
@@ -156,6 +156,9 @@ function Tenure() {
           Business share
         </li>
       </ul>
+      <p className="mt-3 border-t border-navy-line pt-3 text-caption text-mist">
+        Percentages are the investor&apos;s expected return, annualised. It depends on actual profit and is not guaranteed.
+      </p>
     </>
   );
 }

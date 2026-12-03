@@ -19,7 +19,7 @@ export function Contact() {
           <SectionHeading
             id="contact-title"
             title="Contact"
-            note="Email is the quickest way to reach me. References are available on request."
+            note="Happy to talk about finance, reporting and analytics work. Email is the quickest way to reach me."
           />
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={`mailto:${contact.email}`} className="btn btn-primary">
@@ -31,7 +31,7 @@ export function Contact() {
         </div>
         <dl className="border-t-2 border-navy lg:col-span-7">
           {rows.map((r) => (
-            <div key={r.label} className="grid grid-cols-[5.5rem_1fr] items-center gap-4 border-b border-line py-3 sm:grid-cols-[9rem_1fr]">
+            <div key={r.label} className="grid grid-cols-[5.5rem_1fr] items-center gap-4 border-b border-line py-1 sm:py-3 sm:grid-cols-[9rem_1fr]">
               <dt className="text-small text-slate-text">{r.label}</dt>
               <dd className="flex min-h-11 min-w-0 items-center text-navy sm:text-lg">
                 {r.href ? (

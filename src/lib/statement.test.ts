@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { actual, budget, growth, outlook, statement, variance, waterfall } from "./statement.ts";
+import { actual, budget, drivers, growth, outlook, statement, variance, waterfall } from "./statement.ts";
 
 test("subtotals add down", () => {
   assert.equal(statement(actual).gross, 4_406);
@@ -26,4 +26,10 @@ test("waterfall steps land on the subtotals", () => {
   const w = waterfall(s);
   assert.equal(w.costOfSales[1], s.gross);
   assert.equal(w.depreciation[1], s.profit);
+});
+
+test("profit drivers explain the whole variance", () => {
+  const d = drivers(actual, budget);
+  assert.deepEqual(d, { sales: 307, margin: 259, operating: -210, depreciation: 0 });
+  assert.equal(d.sales + d.margin + d.operating + d.depreciation, variance(actual, budget).profit);
 });

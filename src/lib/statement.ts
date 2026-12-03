@@ -39,6 +39,16 @@ export function variance(a: Inputs, b: Inputs): Record<LineId, number> {
   return Object.fromEntries(lines.map(({ id }) => [id, x[id] - y[id]])) as Record<LineId, number>;
 }
 
+/**
+ * Why profit differs from budget. Extra sales are valued at the budgeted gross margin; whatever is
+ * left of the gross profit change comes from the margin itself. The four drivers sum to the variance.
+ */
+export function drivers(a: Inputs, b: Inputs) {
+  const v = variance(a, b);
+  const sales = Math.round(v.revenue * (statement(b).gross / b.revenue));
+  return { sales, margin: v.gross - sales, operating: v.operating, depreciation: v.depreciation };
+}
+
 /** Next quarter: revenue grows, cost of sales keeps its share of revenue, other costs hold. */
 export function outlook(a: Inputs, g: number): Inputs {
   const revenue = Math.round(a.revenue * (1 + g));

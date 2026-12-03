@@ -4,30 +4,69 @@ import type { Project } from "@/content/projects";
 import { ProjectVisual } from "./ProjectVisual";
 import { StatusTag } from "./StatusTag";
 
-export function ProjectCard({ project }: { project: Project }) {
+const roleNames = (p: Project) => rolesById(p.roles).map((r) => r.title).join(", then ");
+
+/** The lead card keeps its visual on phones. The others drop it there to keep the page short. */
+export function ProjectCard({ project, lead = false }: { project: Project; lead?: boolean }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white transition-[border-color,box-shadow] focus-within:border-line-strong hover:border-line-strong hover:shadow-raised">
-      <ProjectVisual id={project.id} className="min-h-[19rem] border-b border-line p-4 sm:p-7" />
-      <div className="flex flex-1 flex-col p-5 sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-caption text-slate-text">
-          <p className="figure">{periodOf(project.roles)}</p>
+    <article
+      id={`work-${project.id}`}
+      className={`group relative overflow-hidden rounded-lg border border-line bg-white transition-[border-color,box-shadow] focus-within:border-line-strong hover:border-line-strong hover:shadow-raised ${
+        lead ? "lg:grid lg:grid-cols-2" : "lg:row-span-2 lg:grid lg:grid-rows-subgrid"
+      }`}
+    >
+      <ProjectVisual
+        id={project.id}
+        className={`border-line p-4 max-lg:border-b sm:p-7 ${lead ? "lg:border-r lg:p-10" : "max-sm:hidden lg:border-b"}`}
+      />
+      <div className={`flex flex-col p-5 sm:p-7 ${lead ? "lg:justify-center lg:p-10" : ""}`}>
+        <div>
           <StatusTag status={project.status} />
         </div>
-        <h3 className="mt-3 text-title font-bold tracking-[-0.02em]">
+        <h3 className={`mt-3 font-bold tracking-[-0.02em] ${lead ? "text-title lg:text-[1.875rem] lg:leading-tight" : "text-title"}`}>
           <Link href={`/work/${project.id}`} className="after:absolute after:inset-0 after:rounded-lg">
             {project.title}
           </Link>
         </h3>
-        <p className="mt-1 text-small text-slate-text">{rolesById(project.roles).map((r) => r.title).join(", then ")}</p>
-        <p className="mt-4">{project.description}</p>
-        <p className="mt-3 text-small">
-          <span className="font-semibold text-navy">Result: </span>
-          {project.result}
+        <p className="figure mt-1.5 text-small text-slate-text">
+          {roleNames(project)}
+          <span className="block">{periodOf(project.roles)}</span>
         </p>
-        <p aria-hidden="true" className="mt-auto pt-5 text-small font-semibold text-emerald-text group-hover:underline group-hover:underline-offset-4">
+        <p className="mt-4">{project.description}</p>
+        <p className={lead ? "mt-4 font-display text-lg font-semibold text-navy" : "mt-3 text-small max-sm:hidden"}>
+          {lead ? null : <span className="font-semibold text-navy">{project.outcome.label}: </span>}
+          {project.outcome.text}
+        </p>
+        <p
+          aria-hidden="true"
+          className={`pt-5 text-small font-semibold text-emerald-text group-hover:underline group-hover:underline-offset-4 ${lead ? "" : "mt-auto"}`}
+        >
           View case study
         </p>
       </div>
     </article>
+  );
+}
+
+/** Shorter entry for the work that has less to tell. */
+export function ProjectRow({ project }: { project: Project }) {
+  return (
+    <li
+      id={`work-${project.id}`}
+      className="group relative grid grid-cols-1 gap-x-10 gap-y-2 border-b border-line py-4 lg:grid-cols-12 lg:py-5 lg:items-baseline"
+    >
+      <h4 className="font-display text-lg font-bold leading-snug tracking-[-0.01em] text-navy lg:col-span-4">
+        <Link
+          href={`/work/${project.id}`}
+          className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-emerald group-hover:underline-offset-4"
+        >
+          {project.title}
+        </Link>
+      </h4>
+      <p className="lg:col-span-5">{project.description}</p>
+      <p className="lg:col-span-3 lg:text-right">
+        <StatusTag status={project.status} />
+      </p>
+    </li>
   );
 }

@@ -1,40 +1,39 @@
 import { education } from "@/content/education";
 import { SectionHeading } from "./SectionHeading";
 
+/** Shares one white band with the toolkit above it. */
 export function Education() {
   const [degree, ...school] = education;
   return (
-    <section id="education" aria-labelledby="education-title">
-      <div className="wrap py-section">
-        <SectionHeading id="education-title" title="Education" />
-        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <article className="border-t-2 border-navy pt-6 lg:col-span-7">
-            <p className="figure text-small text-slate-text">{degree.period}</p>
-            <h3 className="mt-1 text-[1.625rem] font-bold leading-tight tracking-[-0.02em]">{degree.title}</h3>
-            <p className="mt-1">{degree.school}</p>
-            <p className="figure mt-4 font-semibold text-emerald-text">
+    <section id="education" aria-labelledby="education-title" className="border-b border-line bg-white">
+      <div className="wrap grid grid-cols-1 gap-x-10 gap-y-6 pb-section-minor lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <SectionHeading id="education-title" title="Education" minor />
+        </div>
+        <div className="lg:col-span-8">
+          <article className="border-t-2 border-navy pt-5">
+            <h3 className="text-title font-bold tracking-[-0.015em]">{degree.title}</h3>
+            <p className="figure mt-1">
+              {degree.school}, {degree.period}
+            </p>
+            <p className="figure mt-2 font-semibold text-emerald-text">
               {degree.result}, {degree.note}
             </p>
             {degree.courses ? (
-              <>
-                <h4 className="mt-7 text-small font-semibold text-navy">Relevant coursework</h4>
-                <ul className="mt-2 grid grid-cols-1 gap-x-8 text-small sm:grid-cols-2">
-                  {degree.courses.map((c) => (
-                    <li key={c} className="border-b border-line py-2">
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              </>
+              <p className="mt-3 max-w-[66ch] text-small">
+                <span className="font-semibold text-navy">Relevant coursework: </span>
+                {degree.courses.join(", ")}.
+              </p>
             ) : null}
           </article>
-          <ul className="space-y-8 lg:col-span-4 lg:col-start-9">
+          <ul className="mt-8 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
             {school.map((e) => (
-              <li key={e.title} className="border-t border-line-strong pt-5">
-                <p className="figure text-small text-slate-text">{e.period}</p>
-                <h3 className="mt-1 text-lg font-bold">{e.title}</h3>
-                <p className="text-small">{e.school}</p>
-                <p className="figure mt-1 text-small font-semibold text-navy">{e.result}</p>
+              <li key={e.title} className="border-t border-line pt-4">
+                <h3 className="font-bold">{e.title}</h3>
+                <p className="mt-1 text-small">{e.school}</p>
+                <p className="figure mt-1 text-small text-slate-text">
+                  {e.period}, <span className="font-semibold text-navy">{e.result}</span>
+                </p>
               </li>
             ))}
           </ul>

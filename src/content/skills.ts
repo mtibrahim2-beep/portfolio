@@ -6,12 +6,12 @@ export const skills: Skill[] = [
   {
     name: "Financial Reporting & MIS",
     detail:
-      "I built the company-wide MIS framework, prepared board packs and periodic reports for senior leadership, and am preparing the statements for the statutory external audit.",
+      "I built the company-wide framework for management reports, prepared board packs, and am preparing the statements for the statutory external audit.",
     evidence: ["mis-reporting-framework", "board-and-iix-reporting"],
   },
   {
     name: "Financial Analysis & Planning",
-    detail: "Variance analysis against projections and prior periods, forward-looking projections, and budgeting.",
+    detail: "Variance analysis against projections and prior periods, and forward-looking projections for investor reporting.",
     evidence: ["board-and-iix-reporting"],
   },
   {
@@ -22,7 +22,7 @@ export const skills: Skill[] = [
   },
   {
     name: "Business Intelligence",
-    detail: "Management reports in Akij iBOS Managerium that show how the input business is performing, and financial dashboards in Excel.",
+    detail: "Reports built and managed in Akij iBOS Managerium, so management can see how the farm-input business is performing.",
     evidence: ["input-business-reporting"],
   },
   {

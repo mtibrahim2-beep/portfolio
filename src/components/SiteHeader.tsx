@@ -7,13 +7,23 @@ import { navigation } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { CvLink } from "./CvLink";
 
+// Sections without their own nav item light up the closest one.
+const navFor: Record<string, string> = {
+  toolkit: "expertise",
+  education: "expertise",
+  leadership: "expertise",
+  philosophy: "contact",
+};
+
 /** `current` pins the highlighted item on pages that are not the homepage. */
 export function SiteHeader({ current }: { current?: string }) {
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
-  const active = current ?? section;
+  const active = current ?? (section ? (navFor[section] ?? section) : null);
+  // The hero has its own main button, so the header steps back while it is on screen.
+  const onHero = current === undefined && (section === null || section === "top");
 
   // Highlight the section crossing the middle of the screen.
   useEffect(() => {
@@ -80,7 +90,7 @@ export function SiteHeader({ current }: { current?: string }) {
               ))}
             </ul>
           </nav>
-          <CvLink className="btn btn-primary max-sm:hidden" />
+          <CvLink className={`btn max-sm:hidden ${onHero ? "btn-secondary" : "btn-primary"}`} />
           <button
             ref={toggleRef}
             type="button"

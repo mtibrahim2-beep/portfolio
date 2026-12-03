@@ -10,8 +10,12 @@ intelligence tool. Tokens live in `src/app/globals.css`.
   and what comes next.
 - **Navy means analysis.** It is kept for the hero statement, analytical visuals, the simulator, the
   philosophy section and the footer. Everything else is light.
-- **Motion only answers an action.** The exceptions are the snapshot count-up and the confetti on a
-  completed reconciliation. Both respect reduced motion.
+- **Motion only answers an action**, including the confetti on a completed reconciliation. It respects
+  reduced motion. Figures never count up: a half-finished number is a wrong number.
+- **Place him first.** The first screen names the current job, employer and city.
+- **Evidence has an order.** One lead project, two more full case studies, three short entries. Extra
+  case study sections appear only when the owner has confirmed the facts.
+- **Phones get less, not smaller.** Only the lead card keeps its visual, and the simulator starts closed.
 - **Sample means sample.** Every invented figure is labelled where it appears.
 
 ## Colour
@@ -22,7 +26,7 @@ intelligence tool. Tokens live in `src/app/globals.css`.
 | blue | #203F5C | secondary surfaces on navy, button hover |
 | emerald | #16866A | status, positive, focus ring |
 | page | #F7F8F6 | page background |
-| gold | #C5A46D | totals and follow-up items on navy; decorative only on light (2.4:1 on white) |
+| gold | #C5A46D | revenue, totals and anything needing attention; never bullets or labels |
 | slate | #64748B | icons and large text |
 
 The brief's slate and emerald measure 4.47:1 and 4.24:1 on the page background, just short of WCAG

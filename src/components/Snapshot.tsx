@@ -1,6 +1,5 @@
 import { metrics } from "@/content/achievements";
 import { about } from "@/content/profile";
-import { CountUp } from "./CountUp";
 import { SectionHeading } from "./SectionHeading";
 
 export function Snapshot() {
@@ -9,11 +8,11 @@ export function Snapshot() {
       <div className="wrap py-section">
         <SectionHeading id="about-title" title="Professional snapshot" />
 
-        <ul className="mt-10 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-2 gap-x-5 sm:gap-x-8 lg:grid-cols-4">
           {metrics.map((m) => (
             <li key={m.label} className="border-t-2 border-navy pb-8 pt-4">
-              <p className="font-display text-[3rem] font-bold leading-none tracking-[-0.04em] text-navy">
-                <CountUp value={m.value} decimals={m.decimals} suffix={m.suffix} />
+              <p className="figure font-display text-[2.5rem] font-bold leading-none tracking-[-0.03em] text-navy sm:text-[3rem]">
+                {m.value}
               </p>
               <p className="mt-3 font-semibold text-navy">{m.label}</p>
               <p className="mt-1 text-small text-slate-text">{m.context}</p>
@@ -21,7 +20,7 @@ export function Snapshot() {
           ))}
         </ul>
 
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-4 grid grid-cols-1 gap-8 sm:mt-6 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-5 lg:col-span-7">
             {about.paragraphs.map((p) => (
               <p key={p.slice(0, 24)} className="max-w-[66ch] text-[1.0625rem]">

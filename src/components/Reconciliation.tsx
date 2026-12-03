@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Check, Lightbulb, RotateCcw, Shuffle, X } from "lucide-react";
+import { Check, Lightbulb, Play, RotateCcw, Shuffle, Undo2, X } from "lucide-react";
 import { prefersReducedMotion, useInView } from "@/hooks/useInView";
 import { useLastReconciliation } from "@/hooks/useLastReconciliation";
 import { burst } from "@/lib/confetti";
@@ -31,6 +32,9 @@ const choices: { id: Treatment; label: string }[] = [
   { id: "none", label: "No change" },
 ];
 
+/** A level as the visitor left it. */
+type Attempt = { scenario: Scenario; answers: Answers; firstAttempts: Answers; elapsed: number; assisted: boolean };
+
 // Read only from event handlers, never during render.
 const clock = () => performance.now();
 
@@ -41,6 +45,10 @@ export function Reconciliation() {
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const [demo, setDemo] = useState<"off" | "playing" | "done">("off");
+  // Set once the worked solution has been shown: that attempt is no longer timed or scored.
+  const [assisted, setAssisted] = useState(false);
+  // Phones start with the exercise closed, so the rest of the page stays in reach.
+  const [open, setOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const { ref: panelRef, inView } = useInView<HTMLElement>({ threshold: 0.05 });
   const { last, record } = useLastReconciliation(inView);
@@ -48,11 +56,26 @@ export function Reconciliation() {
   const statusRef = useRef<HTMLDivElement>(null);
   const timers = useRef<number[]>([]);
   const cancelBurst = useRef<() => void>(() => {});
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const beforeDemo = useRef<Attempt | null>(null);
+  const attempts = useRef<Partial<Record<Level, Attempt>>>({});
 
   const { bank, book, difference } = balances(scenario, answers);
   const complete = isComplete(scenario, answers);
   const decided = scenario.items.filter((i) => answers[i.id] === i.treatment).length;
   const result = score(scenario, firstAttempts);
+  const started = Object.keys(answers).length > 0;
+  const unscored = assisted || demo !== "off";
+
+  // A link straight to the exercise should show it.
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash === "#reconciliation") setOpen(true);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
 
   useEffect(() => {
     if (startedAt === null) return;
@@ -68,20 +91,36 @@ export function Reconciliation() {
     [],
   );
 
-  const load = (next: Scenario) => {
+  const load = (next: Scenario) => restore({ scenario: next, answers: {}, firstAttempts: {}, elapsed: 0, assisted: false });
+
+  const restore = (a: Attempt) => {
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
     cancelBurst.current();
-    setScenario(next);
-    setAnswers({});
-    setFirstAttempts({});
-    setStartedAt(null);
-    setElapsed(0);
+    beforeDemo.current = null;
+    setScenario(a.scenario);
+    setAnswers(a.answers);
+    setFirstAttempts(a.firstAttempts);
+    setStartedAt(null); // the clock resumes from `elapsed` on the next answer
+    setElapsed(a.elapsed);
+    setAssisted(a.assisted);
     setDemo("off");
   };
 
+  const snapshot = (): Attempt => ({
+    scenario,
+    answers,
+    firstAttempts,
+    elapsed: startedAt === null ? elapsed : clock() - startedAt,
+    assisted,
+  });
+
   const changeLevel = (level: Level) => {
-    load(level === "standard" ? referenceScenario : createScenario(level));
+    if (level === scenario.level) return;
+    attempts.current[scenario.level] = beforeDemo.current ?? snapshot();
+    const saved = attempts.current[level];
+    if (saved) restore(saved);
+    else load(level === "standard" ? referenceScenario : createScenario(level));
     setAnnouncement(`${levels.find((l) => l.id === level)!.label} level loaded.`);
   };
 
@@ -97,7 +136,7 @@ export function Reconciliation() {
   const choose = (item: ReconItem, treatment: Treatment) => {
     if (complete || demo !== "off" || answers[item.id] === treatment) return;
     const time = clock();
-    const start = startedAt ?? time;
+    const start = startedAt ?? time - elapsed;
     const next = { ...answers, [item.id]: treatment };
     const right = item.treatment === treatment;
     setAnswers(next);
@@ -106,7 +145,7 @@ export function Reconciliation() {
     if (isComplete(scenario, next)) {
       setStartedAt(null);
       setElapsed(time - start);
-      record(time - start);
+      if (!assisted) record(time - start);
       celebrate();
       setAnnouncement(`Reconciled. Both sides agree at BDT ${formatAmount(balances(scenario, next).bank)}.`);
     } else {
@@ -117,21 +156,23 @@ export function Reconciliation() {
     }
   };
 
-  // The worked solution is a demonstration, so it is never timed or scored.
+  // Settles whatever is left and keeps the right answers. The visitor's own attempt is kept to return to.
   const showSolution = () => {
-    load(scenario);
+    beforeDemo.current = { ...snapshot(), assisted: true };
+    setStartedAt(null);
     const solution = correctAnswers(scenario);
+    const unsettled = scenario.items.filter((i) => answers[i.id] !== i.treatment);
     if (prefersReducedMotion()) {
       setAnswers(solution);
       setDemo("done");
     } else {
       setDemo("playing");
-      scenario.items.forEach((item, i) => {
+      unsettled.forEach((item, i) => {
         timers.current.push(
           window.setTimeout(
             () => {
               setAnswers((prev) => ({ ...prev, [item.id]: item.treatment }));
-              if (i === scenario.items.length - 1) setDemo("done");
+              if (i === unsettled.length - 1) setDemo("done");
             },
             STEP_MS * (i + 1),
           ),
@@ -139,6 +180,17 @@ export function Reconciliation() {
       });
     }
     setAnnouncement("Showing the worked solution.");
+  };
+
+  const backToAttempt = () => {
+    if (!beforeDemo.current) return;
+    restore(beforeDemo.current);
+    setAnnouncement("Back to your answers.");
+  };
+
+  const start = () => {
+    setOpen(true);
+    titleRef.current?.focus({ preventScroll: true });
   };
 
   const side = (id: Side, opening: string, closing: string, start: number, total: number) => (
@@ -155,27 +207,30 @@ export function Reconciliation() {
               <dt>
                 {i.amount < 0 ? "Less: " : "Add: "}
                 {i.name}
+                {i.treatment === id ? "" : " (check this)"}
               </dt>
               <dd className="shrink-0">{formatAmount(i.amount)}</dd>
             </div>
           ))}
-        <div className="mt-1 flex items-baseline justify-between gap-4 font-semibold">
-          <dt>{closing}</dt>
-          <dd className="total-rule px-1 text-gold">{formatAmount(total)}</dd>
-        </div>
+        {started ? (
+          <div className="mt-1 flex items-baseline justify-between gap-4 font-semibold">
+            <dt>{closing}</dt>
+            <dd className="total-rule px-1 text-gold">{formatAmount(total)}</dd>
+          </div>
+        ) : null}
       </dl>
     </div>
   );
 
   const control =
-    "inline-flex min-h-11 items-center gap-2 rounded-md border border-navy-line px-3.5 text-small font-medium text-white transition-colors hover:border-mist disabled:opacity-60";
+    "inline-flex min-h-11 items-center gap-2 rounded-md border border-steel px-3.5 text-small font-medium text-white transition-colors hover:border-mist disabled:opacity-60";
 
   return (
     <section
       ref={panelRef}
       id="reconciliation"
       aria-labelledby="reconciliation-title"
-      className="on-navy relative mt-16 rounded-lg p-4 sm:p-8 lg:mt-24 lg:p-12"
+      className="on-navy relative mt-14 rounded-lg p-5 sm:p-8 lg:mt-20 lg:p-12"
     >
       <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 size-full" />
       <p className="sr-only" role="status">
@@ -184,15 +239,30 @@ export function Reconciliation() {
 
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div className="max-w-xl">
-          <h3 id="reconciliation-title" className="text-[clamp(1.5rem,1.2rem+1.2vw,2.125rem)] font-bold leading-tight tracking-[-0.025em]">
+          <h3 ref={titleRef} tabIndex={-1} id="reconciliation-title" className="outline-none text-[clamp(1.5rem,1.2rem+1.2vw,2.125rem)] font-bold leading-tight tracking-[-0.015em]">
             Try a bank reconciliation
           </h3>
           <p className="mt-3 text-mist">
             The bank statement and the cash book disagree. Decide how to treat each item until both sides reach the same
             balance. Sample figures in BDT.
           </p>
+          <p className="mt-3 text-mist">
+            Matching bank movements to records is part of my job.{" "}
+            <Link
+              href="/work/investor-reconciliation"
+              className="font-medium text-white underline decoration-steel underline-offset-4 hover:decoration-white"
+            >
+              See my investor reconciliation work
+            </Link>
+          </p>
+          {open ? null : (
+            <button type="button" onClick={start} className={`${control} mt-6 bg-white font-semibold !text-navy sm:hidden`}>
+              <Play size={15} aria-hidden="true" />
+              Start
+            </button>
+          )}
         </div>
-        <div role="group" aria-label="Difficulty" className="grid w-full grid-cols-3 rounded-md border border-navy-line sm:w-auto">
+        <div role="group" aria-label="Difficulty" className={`grid w-full grid-cols-3 rounded-md border border-steel sm:w-auto ${open ? "" : "max-sm:hidden"}`}>
           {levels.map((l) => (
             <button
               key={l.id}
@@ -208,7 +278,7 @@ export function Reconciliation() {
         </div>
       </header>
 
-      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className={`mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 ${open ? "" : "max-sm:hidden"}`}>
         <div className="lg:col-span-7">
           <ol>
             {scenario.items.map((item) => {
@@ -234,7 +304,7 @@ export function Reconciliation() {
                               ? right
                                 ? "border-jade bg-jade text-navy"
                                 : "border-coral bg-coral text-navy"
-                              : "border-navy-line text-white hover:border-mist aria-disabled:cursor-default aria-disabled:border-navy-line aria-disabled:text-mist"
+                              : "border-steel text-white hover:border-white aria-disabled:cursor-default aria-disabled:border-navy-line aria-disabled:text-mist"
                           }`}
                         >
                           {on ? right ? <Check size={14} aria-hidden="true" className="shrink-0 max-sm:hidden" /> : <X size={14} aria-hidden="true" className="shrink-0 max-sm:hidden" /> : null}
@@ -255,7 +325,7 @@ export function Reconciliation() {
           {/* Keeps the running difference in view on small screens, where the statement sits below. */}
           <p
             aria-hidden="true"
-            className="figure sticky bottom-0 -mx-4 flex justify-between gap-4 border-t border-mist/50 bg-blue px-4 py-3 text-small font-semibold sm:-mx-8 sm:px-8 lg:hidden"
+            className="figure sticky bottom-0 -mx-5 flex justify-between gap-4 border-t border-mist/50 bg-blue px-5 py-3 text-small font-semibold sm:-mx-8 sm:px-8 lg:hidden"
           >
             <span>Difference {formatAmount(difference)}</span>
             <span className={complete ? "text-jade" : ""}>{complete ? "Reconciled" : `${decided} of ${scenario.items.length} settled`}</span>
@@ -282,26 +352,28 @@ export function Reconciliation() {
               </p>
             </div>
 
-            <dl className="figure mt-5 grid grid-cols-2 gap-4 border-t border-mist/50 pt-4 text-small">
-              <div>
-                <dt>Score</dt>
-                <dd className="font-semibold">
-                  {demo !== "off"
-                    ? "Not scored"
-                    : complete
-                      ? `${result.percent}%, ${result.right} of ${result.total} first time`
-                      : `${result.right} right first time`}
-                </dd>
-              </div>
-              <div>
-                <dt>Time</dt>
-                <dd className="font-semibold">{demo !== "off" ? "Not timed" : formatDuration(elapsed)}</dd>
-              </div>
-            </dl>
+            {started ? (
+              <dl className="figure mt-5 grid grid-cols-2 gap-4 border-t border-mist/50 pt-4 text-small">
+                <div>
+                  <dt>Score</dt>
+                  <dd className="font-semibold">
+                    {unscored
+                      ? "Not scored"
+                      : complete
+                        ? `${result.percent}%, ${result.right} of ${result.total} first time`
+                        : `${result.right} right first time`}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Time</dt>
+                  <dd className="font-semibold">{unscored ? "Not timed" : formatDuration(elapsed)}</dd>
+                </div>
+              </dl>
+            ) : null}
             {difference === 0 && !complete && demo === "off" ? (
               <p className="mt-4 text-small text-gold">The balances agree, but every item still needs the right decision.</p>
             ) : null}
-            {last ? (
+            {last && !complete ? (
               <p className="figure mt-4 text-caption">
                 {last.scope === "global" ? "Last reconciliation by any visitor took " : "Your last reconciliation took "}
                 {formatDuration(last.ms)}.
@@ -311,7 +383,7 @@ export function Reconciliation() {
         </div>
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-2">
+      <div className={`mt-8 flex flex-wrap gap-2 ${open ? "" : "max-sm:hidden"}`}>
         <button type="button" className={control} onClick={() => { load(createScenario(scenario.level)); setAnnouncement("New figures loaded."); }}>
           <Shuffle size={15} aria-hidden="true" />
           New figures
@@ -320,10 +392,17 @@ export function Reconciliation() {
           <RotateCcw size={15} aria-hidden="true" />
           Reset
         </button>
-        <button type="button" className={control} onClick={showSolution} disabled={demo === "playing"}>
-          <Lightbulb size={15} aria-hidden="true" />
-          Show me
-        </button>
+        {demo === "off" ? (
+          <button type="button" className={control} onClick={showSolution} disabled={complete}>
+            <Lightbulb size={15} aria-hidden="true" />
+            Show me
+          </button>
+        ) : (
+          <button type="button" className={control} onClick={backToAttempt}>
+            <Undo2 size={15} aria-hidden="true" />
+            Back to my answers
+          </button>
+        )}
       </div>
     </section>
   );
