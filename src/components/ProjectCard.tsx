@@ -41,7 +41,7 @@ export function ProjectCard({ project, lead = false }: { project: Project; lead?
           aria-hidden="true"
           className={`pt-5 text-small font-semibold text-emerald-text group-hover:underline group-hover:underline-offset-4 ${lead ? "" : "mt-auto"}`}
         >
-          View case study
+          {project.id === "mis-reporting-framework" ? "View case study and explore the system" : "View case study"}
         </p>
       </div>
     </article>

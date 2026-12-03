@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { ArrowLeft, Mail } from "lucide-react";
 import { CvLink } from "@/components/CvLink";
+import { MisSystem } from "@/components/MisSystem";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -76,6 +77,13 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           {project.title}
         </h1>
         <p className="mt-5 max-w-[56ch] text-lg">{project.description}</p>
+        {project.id === "mis-reporting-framework" ? (
+          <p className="mt-6">
+            <a href="#system" className="btn btn-primary">
+              Explore the system
+            </a>
+          </p>
+        ) : null}
 
         <dl className="mt-8 grid grid-cols-1 gap-x-10 gap-y-4 border-y border-line py-5 text-small sm:grid-cols-[auto_auto_auto] sm:justify-start">
           <div>
@@ -169,6 +177,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             ) : null}
           </div>
         </div>
+
+        {project.id === "mis-reporting-framework" ? <MisSystem /> : null}
 
         <div className="mt-section-minor flex flex-wrap items-end justify-between gap-x-10 gap-y-8 border-t-2 border-navy pt-6">
           <nav aria-label="More work">

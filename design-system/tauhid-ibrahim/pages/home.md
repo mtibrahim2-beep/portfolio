@@ -19,7 +19,8 @@ intelligence tool. Tokens live in `src/app/globals.css`.
 - **Evidence has an order.** One lead project, two more full case studies, three short entries. Extra
   case study sections appear only when the owner has confirmed the facts.
 - **Phones get less, not smaller.** Only the lead card keeps its visual, and the simulator starts closed.
-- **Sample means sample.** Every invented figure is labelled where it appears.
+- **Sample means sample.** Every invented figure is labelled where it appears. The MIS model uses invented journals
+  (`src/lib/mis.ts`) and "Year 1" dates. Never load real or scaled company figures into it.
 
 ## Colour
 

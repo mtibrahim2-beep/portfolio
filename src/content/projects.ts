@@ -37,7 +37,7 @@ export const projects: Project[] = [
     id: "mis-reporting-framework",
     title: "Company-wide MIS Reporting Framework",
     shortTitle: "MIS framework",
-    roles: ["senior-associate"],
+    roles: ["senior-associate", "senior-executive"],
     status: "Delivered",
     description:
       "One management information system (MIS) framework for the Balance Sheet, Income Statement and supporting schedules.",
@@ -45,15 +45,18 @@ export const projects: Project[] = [
     before: "The reports were put together by hand each period, without a standard template.",
     approach: [
       "I fixed one standard layout first, then automated the repeat steps around it.",
-      "The framework ran on linked Excel workbooks and formulas.",
+      "The first version ran on linked Excel workbooks and formulas.",
+      "I later developed it into a Google Sheets system of 17 linked schedules. It takes each month's journals through a trial balance and 52 notes to the balance sheet, income statement and cash flow.",
+      "It holds every month from July 2024 to September 2026. I loaded the first three afterwards, because they were before I joined.",
     ],
     contribution: [
       "Designed, built and maintained the framework for the Balance Sheet, Income Statement and financial schedules.",
       "Developed error-detection workflows that reduced reporting discrepancies across departments.",
       "Worked with several departments to find and close gaps in how financial data was tracked.",
+      "Built the statements in two versions, one for internal use and one in the format used for the audit, with US dollar translations.",
     ],
     audience: "The reporting pack went to senior leadership every month.",
-    methods: ["Advanced Excel", "MIS design", "Workflow redesign", "Automation", "Error detection"],
+    methods: ["Advanced Excel", "Google Sheets", "MIS design", "Workflow redesign", "Automation", "Error detection"],
     outcome: {
       label: "Result",
       text: "Report preparation time fell by 25%, and 95% of internal reporting deadlines were met.",
