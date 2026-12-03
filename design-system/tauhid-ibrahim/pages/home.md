@@ -22,6 +22,10 @@ intelligence tool. Tokens live in `src/app/globals.css`.
 - **Sample means sample.** Every invented figure is labelled where it appears. The MIS model uses invented journals
   (`src/lib/mis.ts`) and "Year 1" dates. Never load real or scaled company figures into it.
 
+## Trying other designs
+Open any page with `?customize`. The panel (`src/components/CustomizerPanel.tsx`) overrides the tokens in that browser
+only. To publish a look, copy its settings and move the values from `src/lib/theme.ts` into `globals.css`.
+
 ## Colour
 
 | Token | Hex | Use |
