@@ -217,8 +217,8 @@ export function StatementVisual() {
               <td aria-hidden="true" className="pl-3 sm:pl-5">
                 <div className="relative h-5">
                   <span
-                    className={`bar absolute inset-y-0 min-w-px ${tone}`}
-                    style={{ left: `${Math.min(a, b) * 100}%`, width: `${Math.abs(b - a) * 100}%` }}
+                    className={`bar absolute inset-0 origin-left ${tone}`}
+                    style={{ transform: `translateX(${Math.min(a, b) * 100}%) scaleX(${Math.max(Math.abs(b - a), 0.008)})` }}
                   />
                 </div>
               </td>

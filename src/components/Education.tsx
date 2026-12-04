@@ -1,12 +1,11 @@
 import { education } from "@/content/education";
 import { SectionHeading } from "./SectionHeading";
 
-/** Shares one white band with the toolkit above it. */
 export function Education() {
   const [degree, ...school] = education;
   return (
-    <section id="education" aria-labelledby="education-title" className="border-b border-line bg-surface">
-      <div className="wrap grid grid-cols-1 gap-x-10 gap-y-6 pb-section-minor lg:grid-cols-12">
+    <section id="education" aria-labelledby="education-title" className="border-y border-line bg-surface">
+      <div className="wrap grid grid-cols-1 gap-x-10 gap-y-6 py-section-minor lg:grid-cols-12">
         <div className="lg:col-span-4">
           <SectionHeading id="education-title" title="Education" minor />
         </div>

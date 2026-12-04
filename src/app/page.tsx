@@ -9,7 +9,6 @@ import { SelectedWork } from "@/components/SelectedWork";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Snapshot } from "@/components/Snapshot";
-import { Toolkit } from "@/components/Toolkit";
 import { contact } from "@/content/contact";
 import { employer, roles } from "@/content/experience";
 import { profile } from "@/content/profile";
@@ -41,7 +40,6 @@ export default function Home() {
         <SelectedWork />
         <Experience />
         <Expertise />
-        <Toolkit />
         <Education />
         <Leadership />
         <Philosophy />

@@ -1,12 +1,12 @@
-import { Check, ChevronRight, Minus } from "lucide-react";
+import { Check, Minus } from "lucide-react";
 import type { ReactNode } from "react";
 import type { ProjectId } from "@/content/projects";
+import { lastMonth, thisMonth, type LineId } from "@/lib/mis";
 import { actual, budget, lines, prior, statement, variance } from "@/lib/statement";
 
 /*
  * Original illustrations for the case studies. They show the shape of the work, not its data:
- * every amount is invented and labelled as a sample. The only real figure is the 25% reduction
- * in preparation time, which is stated on the CV.
+ * every amount is invented and labelled as a sample.
  */
 const fmt = (n: number) => {
   const s = Math.abs(n).toLocaleString("en-US");
@@ -22,36 +22,44 @@ function Heading({ title, note }: { title: string; note: string }) {
   );
 }
 
+const misMonth = thisMonth();
+const misRows: [string, LineId, boolean?][] = [
+  ["Net financing revenue", "financing"],
+  ["Net trading revenue", "trading"],
+  ["Net input revenue", "inputs"],
+  ["Gross profit", "gross", true],
+  ["Operating costs", "running"],
+  ["EBITDA", "ebitda", true],
+  ["Net profit", "profit", true],
+];
+
+/** A page the system produces, computed by the same model as the full version. */
 function Mis() {
-  const groups = [
-    { title: "Records", items: ["Ledgers", "Journals", "Schedules"], box: "border-line-strong bg-surface" },
-    { title: "Framework", items: ["Templates", "Automation", "Checks"], box: "border-primary bg-primary text-on-primary" },
-    { title: "Pack", items: ["Balance Sheet", "Income Statement", "Schedules"], box: "border-emerald bg-mint" },
-  ];
   return (
     <div className="text-ink">
-      <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-start gap-1 sm:gap-2">
-        {groups.flatMap((g, i) => [
-          i > 0 ? <ChevronRight key={`${g.title}-arrow`} size={16} aria-hidden="true" className="mt-[3.9rem] text-slate" /> : null,
-          <div key={g.title}>
-            <p className="mb-2 text-caption font-semibold">{g.title}</p>
-            <ul className="space-y-1.5">
-              {g.items.map((t) => (
-                <li key={t} className={`rounded-sm border px-1.5 py-1.5 text-[0.75rem] leading-tight sm:px-2.5 sm:text-caption ${g.box}`}>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>,
-        ])}
-      </div>
-      <div className="mt-6 grid grid-cols-[3.5rem_1fr] items-center gap-x-3 gap-y-1.5 text-caption">
-        <p className="col-span-2 font-semibold">Preparation time, indexed</p>
-        <span>Before</span>
-        <span className="figure flex h-5 items-center justify-end bg-line-strong px-2 text-ink">100</span>
-        <span>After</span>
-        <span className="figure flex h-5 w-3/4 items-center justify-end bg-emerald px-2 text-white">75</span>
-      </div>
+      <Heading title="Monthly income statement" note="Sample, BDT thousands" />
+      <table className="figure w-full text-caption sm:text-small">
+        <thead>
+          <tr className="border-b border-ink text-slate-text">
+            <th scope="col" className="py-1.5 text-left font-normal">Line</th>
+            <th scope="col" className="py-1.5 text-right font-normal">This month</th>
+            <th scope="col" className="py-1.5 text-right font-normal">Last month</th>
+          </tr>
+        </thead>
+        <tbody>
+          {misRows.map(([label, id, total]) => (
+            <tr key={id} className={total ? "border-t border-line-strong font-semibold" : ""}>
+              <th scope="row" className={`py-1.5 text-left ${total ? "font-semibold" : "font-normal"}`}>{label}</th>
+              <td className="py-1.5 text-right">{fmt(misMonth.values[id])}</td>
+              <td className="py-1.5 text-right">{fmt(lastMonth.values[id])}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-4 flex items-center gap-2 text-caption font-medium sm:text-small">
+        <Check size={16} aria-hidden="true" className="shrink-0 text-emerald" />
+        All four checks agree
+      </p>
     </div>
   );
 }

@@ -275,7 +275,7 @@ const outputs: { id: string; label: string; question: string; render: (mis: MisM
   },
   {
     id: "audit",
-    label: "Audit format and USD",
+    label: "Audit and USD",
     question: "How does the month look to auditors and overseas readers?",
     render: (mis) => <AuditAndUsd mis={mis} />,
   },

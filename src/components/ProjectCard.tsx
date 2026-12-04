@@ -33,10 +33,13 @@ export function ProjectCard({ project, lead = false }: { project: Project; lead?
           <span className="block">{periodOf(project.roles)}</span>
         </p>
         <p className="mt-4">{project.description}</p>
-        <p className={lead ? "mt-4 font-display text-lg font-semibold text-ink" : "mt-3 text-small max-sm:hidden"}>
-          {lead ? null : <span className="font-semibold text-ink">{project.outcome.label}: </span>}
-          {project.outcome.text}
-        </p>
+        {/* The lead project's results are already in the snapshot above. */}
+        {lead ? null : (
+          <p className="mt-3 text-small max-sm:hidden">
+            <span className="font-semibold text-ink">{project.outcome.label}: </span>
+            {project.outcome.text}
+          </p>
+        )}
         <p
           aria-hidden="true"
           className={`pt-5 text-small font-semibold text-emerald-text group-hover:underline group-hover:underline-offset-4 ${lead ? "" : "mt-auto"}`}

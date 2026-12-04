@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { useMisMonth } from "@/hooks/useMisMonth";
 import { MisFlow, MistakePicker, fmt } from "./MisFlow";
 
 /** Journals that each reach the statements in a different way. */
 const picks = [
-  { id: "EX-07", label: "Sell farm inputs", step: 500 },
+  { id: "EX-07", label: "Sell inputs", step: 500 },
   { id: "EX-16", label: "Pay salaries", step: 100 },
   { id: "EX-11", label: "Raise funds", step: 500 },
 ];
@@ -83,7 +83,6 @@ export function MisHero() {
           className="inline-flex min-h-11 items-center gap-2 rounded-md bg-white px-4 text-small font-semibold text-navy transition-colors hover:bg-mist"
         >
           Open the full system
-          <ArrowRight size={16} aria-hidden="true" />
         </Link>
         <p className="text-caption text-mist">Sample data, BDT thousands</p>
       </div>

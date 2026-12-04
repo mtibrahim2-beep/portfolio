@@ -61,7 +61,7 @@ export const projects: Project[] = [
       label: "Result",
       text: "Report preparation time fell by 25%, and 95% of internal reporting deadlines were met.",
     },
-    caption: "How a period's records become the reporting pack. The diagram is simplified.",
+    caption: "The income statement the system produces, with sample figures.",
   },
   {
     id: "investor-reconciliation",

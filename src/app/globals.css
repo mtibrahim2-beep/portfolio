@@ -100,6 +100,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
@@ -204,6 +209,12 @@
     transition-duration: var(--default-transition-duration);
   }
 
+  /* Every button gives a little when pressed. */
+  button:active:not(:disabled),
+  .btn:active {
+    translate: 0 1px;
+  }
+
   .btn-primary {
     background: var(--color-primary);
     color: var(--color-on-primary);
@@ -239,7 +250,7 @@
   }
 
   .bar {
-    transition-property: left, width, background-color;
+    transition-property: transform, background-color;
     transition-duration: 420ms;
     transition-timing-function: var(--ease-settle);
   }

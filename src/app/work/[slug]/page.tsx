@@ -62,7 +62,19 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const index = projects.findIndex((p) => p.id === slug);
   if (index === -1) notFound();
   const project = projects[index];
+  // The MIS study shows the working system in place of an illustration.
+  const live = project.id === "mis-reporting-framework";
   const next = projects[(index + 1) % projects.length];
+
+  const approach = project.approach ? (
+      <Part id="approach" title="How I approached it">
+        <div className="space-y-3">
+          {project.approach.map((a) => (
+            <p key={a.slice(0, 32)}>{a}</p>
+          ))}
+        </div>
+      </Part>
+    ) : null;
 
   return (
     <>
@@ -77,13 +89,6 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           {project.title}
         </h1>
         <p className="mt-5 max-w-[56ch] text-lg">{project.description}</p>
-        {project.id === "mis-reporting-framework" ? (
-          <p className="mt-6">
-            <a href="#system" className="btn btn-primary">
-              Explore the system
-            </a>
-          </p>
-        ) : null}
 
         <dl className="mt-8 grid grid-cols-1 gap-x-10 gap-y-4 border-y border-line py-5 text-small sm:grid-cols-[auto_auto_auto] sm:justify-start">
           <div>
@@ -108,9 +113,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </div>
         </dl>
 
+        {live ? <MisSystem /> : null}
+
         {/* Context comes first on phones; on wide screens the visual holds the left column. */}
-        <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
-          <div className="space-y-10 lg:col-span-6 lg:col-start-7">
+        <div className={`grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-12 ${live ? "mt-section-minor border-t-2 border-ink pt-8" : "mt-10 lg:grid-rows-[auto_1fr]"}`}>
+          <div className={`space-y-10 lg:col-span-6 ${live ? "" : "lg:col-start-7"}`}>
             <Part id="context" title="Business context">
               <p>{project.context}</p>
             </Part>
@@ -119,30 +126,25 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                 <p>{project.before}</p>
               </Part>
             ) : null}
+            {live ? approach : null}
           </div>
 
-          <figure className="min-w-0 lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <div className="overflow-hidden rounded-lg border border-line lg:sticky lg:top-8">
-              <ProjectVisual id={project.id} className="p-4 sm:p-9" />
-              <figcaption className="border-t border-line bg-surface px-4 py-3 text-caption text-slate-text sm:px-9">
-                {project.caption}
-              </figcaption>
-            </div>
-          </figure>
+          {live ? null : (
+            <figure className="min-w-0 lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+              <div className="overflow-hidden rounded-lg border border-line lg:sticky lg:top-8">
+                <ProjectVisual id={project.id} className="p-4 sm:p-9" />
+                <figcaption className="border-t border-line bg-surface px-4 py-3 text-caption text-slate-text sm:px-9">
+                  {project.caption}
+                </figcaption>
+              </div>
+            </figure>
+          )}
 
           <div className="space-y-10 lg:col-span-6 lg:col-start-7">
             <Part id="contribution" title="My contribution">
               <Bullets items={project.contribution} />
             </Part>
-            {project.approach ? (
-              <Part id="approach" title="How I approached it">
-                <div className="space-y-3">
-                  {project.approach.map((a) => (
-                    <p key={a.slice(0, 32)}>{a}</p>
-                  ))}
-                </div>
-              </Part>
-            ) : null}
+            {live ? null : approach}
             {project.hard ? (
               <Part id="hard" title="The hard part">
                 <p>{project.hard}</p>
@@ -177,8 +179,6 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             ) : null}
           </div>
         </div>
-
-        {project.id === "mis-reporting-framework" ? <MisSystem /> : null}
 
         <div className="mt-section-minor flex flex-wrap items-end justify-between gap-x-10 gap-y-8 border-t-2 border-ink pt-6">
           <nav aria-label="More work">

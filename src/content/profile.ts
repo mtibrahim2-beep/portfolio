@@ -8,9 +8,8 @@ export const profile = {
   name: "Mohammad Tauhid Ibrahim",
   shortName: "Tauhid Ibrahim",
   title: "Finance & Business Analytics Professional",
-  positioning: "Finance × Technology × Business Intelligence",
-  description:
-    "I turn financial data into meaningful business insights. My work spans financial reporting, investment analysis, fintech operations and process improvement — connecting accounting accuracy with better business decision-making.",
+  description: "I turn financial data into meaningful business insights, across reporting, investment analysis and fintech operations.",
+  /** Used on the social sharing image. */
   tagline: "Making sense of numbers. Creating value beyond them.",
 };
 

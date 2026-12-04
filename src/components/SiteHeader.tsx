@@ -18,7 +18,6 @@ const icons: Record<NavId, LucideIcon> = {
 
 // Sections without their own nav item light up the closest one.
 const navFor: Record<string, string> = {
-  toolkit: "expertise",
   education: "expertise",
   leadership: "expertise",
   philosophy: "contact",

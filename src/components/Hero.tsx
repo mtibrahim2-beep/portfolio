@@ -13,17 +13,12 @@ export function Hero() {
             {profile.name}
           </h1>
           <p className="mt-5 font-display text-title font-semibold tracking-[-0.015em] text-ink">{profile.title}</p>
-          <p className="mt-1 font-medium text-emerald-text">{profile.positioning}</p>
-          <p className="mt-5 flex items-baseline gap-2.5 font-semibold text-ink">
-            <span aria-hidden="true" className="size-2 shrink-0 -translate-y-px rounded-full bg-emerald" />
-            <span>
-              <span className="sr-only">Current role: </span>
-              {currentPosition}
-            </span>
+          <p className="mt-2 font-medium text-emerald-text">
+            <span className="sr-only">Current role: </span>
+            {currentPosition}
           </p>
 
           <p className="mt-5 max-w-[58ch] text-[1.0625rem]">{profile.description}</p>
-          <p className="mt-5 font-display text-lg font-semibold text-ink">{profile.tagline}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#work" className="btn btn-primary">

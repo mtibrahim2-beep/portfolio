@@ -79,7 +79,7 @@ function Journals({ mis }: { mis: MisMonth }) {
 export function MisSystem() {
   const mis = useMisMonth("EX-07");
   return (
-    <section id="system" aria-labelledby="system-title" className="mt-section border-t-2 border-ink pt-8">
+    <section id="system" aria-labelledby="system-title" className="mt-10">
       <h2 id="system-title" className="text-section font-bold tracking-[-0.02em]">
         Run a month-end yourself
       </h2>
