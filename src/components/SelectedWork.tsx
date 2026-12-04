@@ -2,6 +2,7 @@ import { projects } from "@/content/projects";
 import { ProjectCard, ProjectRow } from "./ProjectCard";
 import { Reconciliation } from "./Reconciliation";
 import { SectionHeading } from "./SectionHeading";
+import { StatementVisual } from "./StatementVisual";
 
 export function SelectedWork() {
   const [lead, ...rest] = projects;
@@ -30,6 +31,17 @@ export function SelectedWork() {
             <ProjectRow key={p.id} project={p} />
           ))}
         </ul>
+        <div id="statement" className="mt-14 grid grid-cols-1 items-center gap-x-16 gap-y-6 lg:mt-20 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h3 className="text-[clamp(1.5rem,1.2rem+1.2vw,2.125rem)] font-bold leading-tight tracking-[-0.015em]">Two exercises to try</h3>
+            <p className="mt-3 max-w-[52ch]">
+              Read an income statement, then reconcile a bank account. Both are everyday finance work, and you get new problems on every visit.
+            </p>
+          </div>
+          <div className="min-w-0 lg:col-span-7">
+            <StatementVisual />
+          </div>
+        </div>
         <Reconciliation />
       </div>
     </section>

@@ -1,6 +1,8 @@
 import { ChevronDown } from "lucide-react";
 import { employer, employerDescription, formatPeriod, monthYear, roles } from "@/content/experience";
 import { projects } from "@/content/projects";
+import { contentUpdated } from "@/lib/site";
+import { CareerChart } from "./CareerChart";
 import { SectionHeading } from "./SectionHeading";
 import { WorkLinks } from "./WorkLinks";
 
@@ -33,6 +35,7 @@ export function Experience() {
             <p className="mt-4 font-semibold text-ink">
               Continuous since {monthYear(first.start)}, across four roles.
             </p>
+            <CareerChart asOf={contentUpdated.slice(0, 7)} />
           </div>
         </div>
 

@@ -1,42 +1,73 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { checks, journals, MONTHS, opening, periods, statementRows, statements, type Grain } from "./mis.ts";
+import {
+  accounts,
+  auditRows,
+  firstOpening,
+  journals,
+  lastMonth,
+  mistype,
+  noteNumbers,
+  openingBalances,
+  reports,
+  thisMonth,
+  type LineId,
+} from "./mis.ts";
 
-const all = (Object.keys(periods) as Grain[]).flatMap((g) => periods[g]);
+const total = (b: Record<string, number>) => Object.values(b).reduce((s, v) => s + v, 0);
+const nil = { journals: 0, trial: 0, balance: 0, cash: 0 };
+// -0 and 0 are the same here.
+const tidy = (c: Record<string, number>) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, v + 0]));
 
-test("the opening position and every journal balance", () => {
-  assert.equal(Object.values(opening).reduce((s, v) => s + v, 0), 0);
-  for (const j of journals.flat()) assert.equal(j.postings.reduce((s, [, v]) => s + v, 0), 0, j.id);
+test("both months balance from the opening position on", () => {
+  assert.equal(total(firstOpening), 0);
+  assert.equal(total(openingBalances), 0);
+  assert.deepEqual(tidy(lastMonth.checks), nil);
+  assert.deepEqual(tidy(thisMonth().checks), nil);
 });
 
-test("every check is nil in every period", () => {
-  for (const p of all) assert.deepEqual(Object.values(checks(p)).map(Math.abs), [0, 0, 0, 0], p.label);
+test("headline figures", () => {
+  const v = thisMonth().values;
+  assert.deepEqual([v.netRevenue, v.gross, v.ebitda, v.beforeTax, v.profit], [3_930, 3_050, 1_330, 1_000, 750]);
 });
 
-test("months add up to quarters and years", () => {
-  for (const p of [...periods.quarter, ...periods.year]) {
-    const months = periods.month.slice(p.from, p.to + 1).map(statements);
-    for (const id of ["netRevenue", "profit", "netCash"] as const)
-      assert.equal(months.reduce((s, m) => s + m[id], 0), statements(p)[id], `${p.label} ${id}`);
+test("any change to any journal keeps every check at nil", () => {
+  for (const j of journals)
+    for (const amount of [0, 1, j.amount + 500, 99_999]) assert.deepEqual(tidy(thisMonth({ [j.id]: amount }).checks), nil, `${j.id} ${amount}`);
+});
+
+test("a mistyped journal is caught by every check, for the same amount", () => {
+  for (const j of journals) {
+    const error = j.amount - mistype(j.amount);
+    assert.notEqual(error, 0);
+    assert.equal(Math.abs(error) % 9, 0, j.id);
+    assert.deepEqual(Object.values(thisMonth({}, j.id).checks).map(Math.abs), Array(4).fill(Math.abs(error)), j.id);
   }
+  assert.deepEqual([4_200, 110, 777, 5, 0].map(mistype), [2_400, 101, 786, 14, 9]);
 });
 
-test("periods cover all months, and a part year compares like with like", () => {
-  for (const list of Object.values(periods)) assert.equal(list.reduce((s, p) => s + p.to - p.from + 1, 0), MONTHS);
-  const ytd = periods.year[2];
-  assert.equal(ytd.prior!.to - ytd.prior!.from, ytd.to - ytd.from);
-  assert.equal(ytd.from - ytd.prior!.from, 12);
+test("the audit format reaches the same profit", () => {
+  const v = thisMonth({ "EX-05": 4_000 }).values;
+  assert.equal(v.auditRevenue + v.auditCost, v.gross);
+  assert.equal(v.auditOperating + v.interest, v.beforeTax);
 });
 
-test("the sample books stay plausible", () => {
-  for (const p of periods.month) {
-    const v = statements(p);
-    for (const id of ["cash", "receivables", "inventories", "ppe", "intangibles", "rightOfUse", "payables", "taxDue", "termLoan", "lease"] as const)
-      assert.ok(v[id] > 0, `${p.label} ${id} ${v[id]}`);
-  }
+test("contribution by business line adds up to gross profit", () => {
+  const v = thisMonth().values;
+  assert.equal(v.contributionFinancing + v.contributionTrading + v.contributionInputs, v.gross);
 });
 
-test("statement rows only use lines that exist", () => {
-  const v = statements(periods.year[0]);
-  for (const r of Object.values(statementRows).flat()) if (r.id) assert.ok(Number.isInteger(v[r.id]), r.label);
+test("report lines that cite a note show that note's total", () => {
+  const m = thisMonth();
+  for (const r of Object.values(reports).flat() as { label: string; id?: LineId; note?: number }[])
+    if (r.id && r.note) assert.equal(m.values[r.id], m.notes[r.note], r.label);
+  for (const r of auditRows) assert.ok(r.id && Number.isInteger(m.values[r.id]));
+  assert.equal(noteNumbers.length, Object.keys(m.notes).length);
+});
+
+test("the sample month stays plausible", () => {
+  const { trial, values } = thisMonth();
+  for (const a of ["cash", "receivables", "inventories", "projects", "equipment"] as const) assert.ok(trial[a] > 0, a);
+  for (const a of ["payables", "accrued", "taxDue", "termLoan", "advances"] as const) assert.ok(trial[a] < 0, a);
+  assert.ok(values.assets > 0 && accounts.length > 30);
 });

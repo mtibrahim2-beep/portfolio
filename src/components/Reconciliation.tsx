@@ -67,6 +67,12 @@ export function Reconciliation() {
   const started = Object.keys(answers).length > 0;
   const unscored = assisted || demo !== "off";
 
+  // The page is prerendered with one example. Each visit then gets its own.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setScenario(createScenario("standard"));
+  }, []);
+
   // A link straight to the exercise should show it.
   useEffect(() => {
     const openFromHash = () => {
@@ -120,7 +126,7 @@ export function Reconciliation() {
     attempts.current[scenario.level] = beforeDemo.current ?? snapshot();
     const saved = attempts.current[level];
     if (saved) restore(saved);
-    else load(level === "standard" ? referenceScenario : createScenario(level));
+    else load(createScenario(level));
     setAnnouncement(`${levels.find((l) => l.id === level)!.label} level loaded.`);
   };
 
@@ -244,7 +250,7 @@ export function Reconciliation() {
           </h3>
           <p className="mt-3 text-mist">
             The bank statement and the cash book disagree. Decide how to treat each item until both sides reach the same
-            balance. Sample figures in BDT.
+            balance. You get a new problem on every visit. Sample figures in BDT.
           </p>
           <p className="mt-3 text-mist">
             Matching bank movements to records is part of my job.{" "}
@@ -384,9 +390,9 @@ export function Reconciliation() {
       </div>
 
       <div className={`mt-8 flex flex-wrap gap-2 ${open ? "" : "max-sm:hidden"}`}>
-        <button type="button" className={control} onClick={() => { load(createScenario(scenario.level)); setAnnouncement("New figures loaded."); }}>
+        <button type="button" className={control} onClick={() => { load(createScenario(scenario.level)); setAnnouncement("New problem loaded."); }}>
           <Shuffle size={15} aria-hidden="true" />
-          New figures
+          New problem
         </button>
         <button type="button" className={control} onClick={() => { load(scenario); setAnnouncement("Reset."); }}>
           <RotateCcw size={15} aria-hidden="true" />

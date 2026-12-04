@@ -128,10 +128,10 @@ const bankCharges = (amount: number): ReconItem => ({
   why: "The bank is right and the books are behind. Journal: debit bank charges, credit bank.",
 });
 
-const directDebit = (amount: number): ReconItem => ({
+const directDebit = (amount: number, purpose?: string): ReconItem => ({
   id: "direct-debit",
   name: "Unrecorded direct debit",
-  evidence: `A direct debit of ${bdt(amount)} left the account. Nobody has entered it in the cash book.`,
+  evidence: `A direct debit of ${bdt(amount)}${purpose ? ` for ${purpose}` : ""} left the account. Nobody has entered it in the cash book.`,
   amount: -amount,
   treatment: "book",
   why: "The money has gone, so the cash book must show it. Journal: debit the expense or payable, credit bank.",
@@ -144,6 +144,24 @@ const interestCredited = (amount: number): ReconItem => ({
   amount,
   treatment: "book",
   why: "The income is ours but unrecorded. Journal: debit bank, credit interest income.",
+});
+
+const directReceipt = (amount: number, payer: string): ReconItem => ({
+  id: "direct-receipt",
+  name: "Unrecorded customer transfer",
+  evidence: `${payer} paid ${bdt(amount)} straight into the bank. The cash book has no entry for it.`,
+  amount,
+  treatment: "book",
+  why: "The money has arrived, so the cash book must show it. Journal: debit bank, credit receivables.",
+});
+
+const misreadDeposit = (actual: number, credited: number): ReconItem => ({
+  id: "misread-deposit",
+  name: "Deposit misread by the bank",
+  evidence: `We banked ${bdt(actual)} and recorded it correctly. The bank credited only ${bdt(credited)} and has accepted the mistake.`,
+  amount: actual - credited,
+  treatment: "bank",
+  why: `The bank still owes us ${bdt(actual - credited)}, so add it to the bank balance. Our books are right.`,
 });
 
 const dishonouredCheque = (amount: number): ReconItem => ({
@@ -218,30 +236,39 @@ function transposed(rng: Rng) {
 export function createScenario(level: Level, rng: Rng = Math.random): Scenario {
   for (let attempt = 0; attempt < 20; attempt++) {
     const no = between(rng, 4100, 4900, 1);
-    const deposit = depositInTransit(between(rng, 80_000, 320_000, 1_000));
-    const cheque = outstandingCheque(no, between(rng, 25_000, 140_000, 500));
-    const charges = bankCharges(between(rng, 400, 2_500, 50));
-    const cleared = clearedCheque(no - 3, between(rng, 20_000, 90_000, 500));
-    const decoy = rng() < 0.5 ? cleared : creditedDeposit(between(rng, 15_000, 80_000, 500));
-    const debit = directDebit(between(rng, 800, 6_000, 50));
-    const interest = interestCredited(between(rng, 1_500, 9_000, 50));
+    const pick = <T,>(xs: T[], n: number) => shuffle(rng, xs).slice(0, n);
+    const [purpose] = pick(["insurance", "internet", "office rent", "electricity", "a software subscription"], 1);
+    const [payer] = pick(["A dealer", "A wholesale customer", "A school", "A restaurant"], 1);
+    const actual = between(rng, 60_000, 180_000, 1_000);
+
+    const timing = [
+      depositInTransit(between(rng, 80_000, 320_000, 1_000)),
+      outstandingCheque(no, between(rng, 25_000, 140_000, 500)),
+      outstandingCheque(no + 4, between(rng, 10_000, 75_000, 500)),
+    ];
+    const bankMistakes = [bankError(between(rng, 5_000, 40_000, 500)), misreadDeposit(actual, actual - between(rng, 9_000, 45_000, 9_000))];
+    const unrecorded = [
+      bankCharges(between(rng, 400, 2_500, 50)),
+      directDebit(between(rng, 2_600, 18_000, 50), purpose),
+      interestCredited(between(rng, 1_500, 9_000, 50)),
+      directReceipt(between(rng, 12_000, 90_000, 500), payer),
+    ];
+    const decoys = [clearedCheque(no - 3, between(rng, 20_000, 90_000, 500)), creditedDeposit(between(rng, 15_000, 80_000, 500))];
 
     let items: ReconItem[];
     if (level === "intro") {
-      items = [deposit, cheque, charges, decoy];
+      items = [...pick(timing, 2), ...pick(unrecorded, 1), ...pick(decoys, 1)];
     } else if (level === "standard") {
-      items = [deposit, cheque, charges, rng() < 0.5 ? interest : debit, decoy];
+      items = [...pick(timing, 2), ...pick(unrecorded, 2), ...pick(decoys, 1)];
     } else {
-      const { actual, recorded } = transposed(rng);
+      const swapped = transposed(rng);
       items = [
-        deposit,
-        cheque,
-        charges,
-        interest,
-        decoy,
+        ...pick(timing, 2),
+        ...pick(bankMistakes, 1),
+        ...pick(unrecorded, 2),
+        ...pick(decoys, 1),
         dishonouredCheque(between(rng, 10_000, 60_000, 500)),
-        recordingError(no - 7, actual, recorded),
-        bankError(between(rng, 5_000, 40_000, 500)),
+        recordingError(no - 7, swapped.actual, swapped.recorded),
       ];
     }
 

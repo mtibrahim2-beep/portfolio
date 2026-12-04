@@ -6,21 +6,27 @@ intelligence tool. Tokens live in `src/app/globals.css`.
 ## Principles
 - **Statements are the visuals.** Charts sit inside financial statements instead of beside them, so
   each one reads as a document first. No decorative shapes, gradients or stock imagery.
-- **The hero answers the philosophy statement.** Its three views are what happened, why it happened
-  and what comes next.
-- **Navy means analysis.** It is kept for the hero statement, analytical visuals, the simulator, the
+- **The MIS system is the hero.** The owner built it from scratch, so the first screen runs a small live version and the case
+  study runs the full one. It shows how the system works and what comes out, for one sample month. No archive of months.
+- **The income statement exercise follows the philosophy statement**: what happened, why, and what comes next. It sits beside
+  the reconciliation.
+- **Navy means analysis.** It is kept for the MIS panels, the exercises, analytical visuals, the simulator, the
   philosophy section and the footer. Everything else is light.
 - **Motion only answers an action**, including the confetti on a completed reconciliation. It respects
   reduced motion. Figures never count up: a half-finished number is a wrong number.
 - **Navigation is an icon rail** on wide screens. It opens with its labels on hover or keyboard focus, over the
   page so nothing shifts. Where there is no hover, labels are always shown: under the icons on large touch
   screens, and in the bottom bar on phones.
+- **Practice problems are new on every visit.** The income statement exercise and the simulator are prerendered with a fixed example,
+  then generate their own in the browser. Tests solve thousands of generated ones.
+- **Hard words explain themselves** on hover, focus or tap (`Term`), on the dark panels.
+- **The career timeline stays.** The owner asked for it back after it was cut.
 - **Place him first.** The first screen names the current job, employer and city.
 - **Evidence has an order.** One lead project, two more full case studies, three short entries. Extra
   case study sections appear only when the owner has confirmed the facts.
 - **Phones get less, not smaller.** Only the lead card keeps its visual, and the simulator starts closed.
 - **Sample means sample.** Every invented figure is labelled where it appears. The MIS model uses invented journals
-  (`src/lib/mis.ts`) and "Year 1" dates. Never load real or scaled company figures into it.
+  (`src/lib/mis.ts`). Never load real or scaled company figures into it.
 
 ## Trying other designs
 Open any page with `?customize`. The panel (`src/components/CustomizerPanel.tsx`) overrides the tokens in that browser

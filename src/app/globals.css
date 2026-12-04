@@ -113,7 +113,7 @@
     font-size: 1rem;
     line-height: 1.65;
     /* Room for the section bar along the bottom, or the rail on the left. */
-    padding-bottom: calc(var(--spacing-tabbar) + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--spacing-tabbar) + 2px + env(safe-area-inset-bottom));
   }
 
   @media (min-width: 64rem) {
@@ -231,6 +231,11 @@
   }
   .text-link:hover {
     text-decoration-color: currentColor;
+  }
+
+  .part-time-bar {
+    border: 1px solid var(--color-ink);
+    background: repeating-linear-gradient(135deg, var(--color-slate) 0 2px, var(--color-surface) 2px 6px);
   }
 
   .bar {

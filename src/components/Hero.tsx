@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { contact } from "@/content/contact";
 import { currentPosition, profile } from "@/content/profile";
 import { CvLink } from "./CvLink";
-import { StatementVisual } from "./StatementVisual";
+import { MisHero } from "./MisHero";
 
 export function Hero() {
   return (
@@ -38,7 +38,7 @@ export function Hero() {
           </div>
         </div>
         <div className="min-w-0">
-          <StatementVisual />
+          <MisHero />
         </div>
       </div>
     </section>

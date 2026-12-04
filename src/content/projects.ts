@@ -15,7 +15,7 @@ export type Project = {
   shortTitle: string;
   /** Oldest first. Role names and the period are derived from these. */
   roles: RoleId[];
-  status: "Delivered" | "Pilot" | "Migration in progress" | "Ongoing";
+  status: "In monthly use" | "Delivered" | "Pilot" | "Migration in progress" | "Ongoing";
   description: string;
   context: string;
   contribution: string[];
@@ -38,24 +38,24 @@ export const projects: Project[] = [
     title: "Company-wide MIS Reporting Framework",
     shortTitle: "MIS framework",
     roles: ["senior-associate", "senior-executive"],
-    status: "Delivered",
+    status: "In monthly use",
     description:
-      "One management information system (MIS) framework for the Balance Sheet, Income Statement and supporting schedules.",
+      "A management information system (MIS) I built from scratch. It turns each month's journals into the statements, notes and analysis that management reads.",
     context: "Senior leadership needed the same statements in the same shape every month, delivered on time.",
     before: "The reports were put together by hand each period, without a standard template.",
     approach: [
       "I fixed one standard layout first, then automated the repeat steps around it.",
       "The first version ran on linked Excel workbooks and formulas.",
       "I later developed it into a Google Sheets system of 17 linked schedules. It takes each month's journals through a trial balance and 52 notes to the balance sheet, income statement and cash flow.",
-      "It holds every month from July 2024 to September 2026. I loaded the first three afterwards, because they were before I joined.",
+      "Most journals are exported from the accounting software, and adjustments are entered in the sheet. Checks at each step show when something does not agree.",
     ],
     contribution: [
-      "Designed, built and maintained the framework for the Balance Sheet, Income Statement and financial schedules.",
+      "Designed, built and maintained the framework from scratch, for the Balance Sheet, Income Statement and financial schedules.",
       "Developed error-detection workflows that reduced reporting discrepancies across departments.",
       "Worked with several departments to find and close gaps in how financial data was tracked.",
       "Built the statements in two versions, one for internal use and one in the format used for the audit, with US dollar translations.",
     ],
-    audience: "The reporting pack went to senior leadership every month.",
+    audience: "The reporting pack goes to senior leadership, and the system is used every month.",
     methods: ["Advanced Excel", "Google Sheets", "MIS design", "Workflow redesign", "Automation", "Error detection"],
     outcome: {
       label: "Result",
