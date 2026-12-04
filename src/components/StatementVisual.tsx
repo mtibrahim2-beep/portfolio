@@ -140,7 +140,7 @@ export function StatementVisual() {
   const solved = choice === q.answer;
 
   const renew = () => {
-    const next = createProblem(Math.random, problem.business);
+    const next = createProblem(Math.random, problem);
     setProblem(next);
     setPicked({});
     setAnnouncement(`New problem: ${next.business}.`);

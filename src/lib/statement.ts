@@ -74,11 +74,25 @@ export function waterfall(values: Record<LineId, number>): Record<LineId, [numbe
 /* ---------- Problems: a new invented business each time ---------- */
 
 type Rng = () => number;
-export type Problem = { business: string; actual: Inputs; budget: Inputs; growth: number; /** Order the choices are shown in. */ order: number[] };
+const whatAsks = ["sales", "goods", "breakeven", "extra"] as const;
+const nextAsks = ["reason", "share"] as const;
+export type Problem = {
+  business: string;
+  actual: Inputs;
+  budget: Inputs;
+  growth: number;
+  /** Which question the first and last views ask. */
+  what: (typeof whatAsks)[number];
+  next: (typeof nextAsks)[number];
+  /** Percentage change in sales, for the "sales" question. */
+  shift: number;
+  /** Order the choices are shown in. */
+  order: number[];
+};
 export type Question = { ask: string; choices: string[]; answer: number; why: string };
 
 /** What the server renders, before the browser picks a new one. */
-export const referenceProblem: Problem = { business: "A seed and tool shop", actual, budget, growth, order: [0, 1, 2] };
+export const referenceProblem: Problem = { business: "A seed and tool shop", actual, budget, growth, what: "sales", next: "reason", shift: -10, order: [0, 1, 2] };
 
 /** Typical share of sales spent on goods, and on running the business. Invented, but plausible for the trade. */
 const businesses: { name: string; goods: [number, number]; running: [number, number] }[] = [
@@ -94,6 +108,7 @@ const businesses: { name: string; goods: [number, number]; running: [number, num
 
 const range = (rng: Rng, [lo, hi]: [number, number]) => lo + (hi - lo) * rng();
 const round10 = (n: number) => Math.round(n / 10) * 10;
+const pick = <T>(rng: Rng, from: readonly T[]) => from[Math.floor(rng() * from.length)];
 const sign = (rng: Rng) => (rng() < 0.5 ? -1 : 1);
 
 /** Profit after each step from budget to actual. */
@@ -122,15 +137,19 @@ export function isClear(p: Problem) {
     third >= 10 &&
     squeeze(p.actual) >= 0.15 &&
     squeeze(p.actual) <= 0.8 &&
+    (p.what !== "breakeven" || Math.abs(shareOf(now.profit, now.gross) - shareOf(now.gross, now.revenue)) >= 4) &&
     next > 0 &&
     Math.abs(shareOf(next - now.profit, now.profit)) > Math.abs(Math.round(p.growth * 100))
   );
 }
 
-export function createProblem(rng: Rng = Math.random, except?: string): Problem {
-  const pool = businesses.filter((b) => b.name !== except);
+/** Never repeats the previous problem's business, or its questions on the first and last views. */
+export function createProblem(rng: Rng = Math.random, previous?: Problem): Problem {
+  const pool = businesses.filter((b) => b.name !== previous?.business);
+  const what = pick(rng, whatAsks.filter((k) => k !== previous?.what));
+  const next = pick(rng, nextAsks.filter((k) => k !== previous?.next));
   for (let attempt = 0; attempt < 200; attempt++) {
-    const b = pool[Math.floor(rng() * pool.length)];
+    const b = pick(rng, pool);
     const planned = round10(range(rng, [6_000, 30_000]));
     const goods = range(rng, b.goods);
     const budgeted: Inputs = {
@@ -140,15 +159,21 @@ export function createProblem(rng: Rng = Math.random, except?: string): Problem 
       depreciation: round10(planned * range(rng, [0.01, 0.025])),
     };
     const revenue = round10(planned * (1 + sign(rng) * range(rng, [0.03, 0.12])));
+    const result: Inputs = {
+      revenue,
+      costOfSales: round10(revenue * (goods + sign(rng) * range(rng, [0.005, 0.03]))),
+      operating: round10(budgeted.operating * (1 + sign(rng) * range(rng, [0.02, 0.12]))),
+      depreciation: budgeted.depreciation,
+    };
+    // Keep the swing under 90% of profit, so a fall never turns into a loss. 5% always fits a clear problem.
+    const sizes = [5, 10, 15, 20].filter((n) => n === 5 || squeeze(result) * n * 10 <= 90);
     const problem: Problem = {
       business: b.name,
       budget: budgeted,
-      actual: {
-        revenue,
-        costOfSales: round10(revenue * (goods + sign(rng) * range(rng, [0.005, 0.03]))),
-        operating: round10(budgeted.operating * (1 + sign(rng) * range(rng, [0.02, 0.12]))),
-        depreciation: budgeted.depreciation,
-      },
+      actual: result,
+      what,
+      next,
+      shift: sign(rng) * pick(rng, sizes),
       growth: (sign(rng) * Math.round(range(rng, [3, 8]))) / 100,
       order: [0, 1, 2].map((i) => [rng(), i]).sort((x, y) => x[0] - y[0]).map(([, i]) => i),
     };
@@ -179,12 +204,42 @@ export function question(p: Problem, view: ViewId): Question {
   });
 
   if (view === "what") {
-    const drop = Math.round(squeeze(p.actual) * 100);
-    const lost = Math.round(0.1 * now.gross);
+    const { gross, profit } = now;
+    const grossShare = shareOf(gross, now.revenue);
+    const profitShare = shareOf(profit, now.revenue);
+    const amount = (n: number) => Math.round(n).toLocaleString("en-US");
+
+    if (p.what === "goods") {
+      const extra = 0.05 * p.actual.costOfSales;
+      return arrange(
+        "Suppliers charge 5% more for the same goods, and selling prices stay the same. What happens to operating profit?",
+        [`It falls ${shareOf(extra, profit)}%`, "It falls 5%", "It stays the same"],
+        `The goods cost ${amount(extra)} more and nothing else changes, so all of that comes out of the ${amount(profit)} operating profit.`,
+      );
+    }
+    if (p.what === "breakeven") {
+      return arrange(
+        "Cost of sales moves with sales, but running costs and depreciation do not. How far could sales fall before operating profit reaches zero?",
+        [`About ${shareOf(profit, gross)}%`, `About ${profitShare}%`, `About ${grossShare}%`],
+        `Profit is gone once gross profit has dropped by ${amount(profit)}. That is ${shareOf(profit, gross)}% of the ${amount(gross)} gross profit, which falls at the same rate as sales.`,
+      );
+    }
+    if (p.what === "extra") {
+      return arrange(
+        "The business sells an extra 100. Goods keep the same share of sales, and running costs and depreciation stay the same. How much reaches operating profit?",
+        [`About ${grossShare}`, `About ${profitShare}`, "All 100"],
+        `Only the goods have to be paid for, which takes about ${100 - grossShare}. The other costs are already covered, so the rest is profit.`,
+      );
+    }
+    const size = Math.abs(p.shift);
+    const [move, verb] = p.shift > 0 ? ["rise", "rises"] : ["fall", "falls"];
+    const effect = amount((size / 100) * gross);
     return arrange(
-      "Sales fall by 10%, and cost of sales falls with them. Running costs and depreciation stay the same. What happens to operating profit?",
-      [`It falls ${drop}%`, "It falls 10%", "It stays the same"],
-      `Gross profit drops by ${lost.toLocaleString("en-US")}, but the other costs do not move, so all of that comes out of the ${now.profit.toLocaleString("en-US")} operating profit.`,
+      `Sales ${move} by ${size}%, and cost of sales ${verb} with them. Running costs and depreciation stay the same. What happens to operating profit?`,
+      [`It ${verb} ${Math.round(squeeze(p.actual) * size * 10)}%`, `It ${verb} ${size}%`, "It stays the same"],
+      p.shift > 0
+        ? `Gross profit grows by ${effect}, and the other costs do not move, so all of that is added to the ${amount(profit)} operating profit.`
+        : `Gross profit drops by ${effect}, but the other costs do not move, so all of that comes out of the ${amount(profit)} operating profit.`,
     );
   }
   if (view === "why") {
@@ -198,10 +253,19 @@ export function question(p: Problem, view: ViewId): Question {
       `${labels[ranked[0].k]} ${top < 0 ? "took away" : "added"} ${Math.abs(top).toLocaleString("en-US")}, the largest single effect.`,
     );
   }
-  const next = statement(outlook(p.actual, p.growth)).profit;
+  const ahead = statement(outlook(p.actual, p.growth));
+  const next = ahead.profit;
   const change = Math.abs(shareOf(next - now.profit, now.profit));
   const moves = Math.abs(Math.round(p.growth * 100));
   const up = p.growth > 0;
+  if (p.next === "share") {
+    const percent = (s: Record<LineId, number>) => `${((s.profit / s.revenue) * 100).toFixed(1)}%`;
+    return arrange(
+      `Sales ${up ? "grow" : "fall"} ${moves}% in this outlook. What happens to operating profit as a share of sales?`,
+      [up ? "It rises" : "It falls", up ? "It falls" : "It rises", "It stays the same"],
+      `It goes from ${percent(now)} to ${percent(ahead)}. Running costs and depreciation do not move, so they take a ${up ? "smaller" : "larger"} share of ${up ? "higher" : "lower"} sales.`,
+    );
+  }
   return arrange(
     `Sales ${up ? "grow" : "fall"} ${moves}%, but operating profit ${up ? "grows" : "falls"} ${change}%. Why so much more?`,
     ["Running costs stay the same", up ? "Goods get cheaper" : "Goods cost more", "Depreciation changes"],
