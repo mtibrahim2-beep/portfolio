@@ -4,8 +4,11 @@ import {
   accounts,
   auditRows,
   firstOpening,
+  finding,
+  focusOf,
   journals,
   lastMonth,
+  mistakes,
   mistype,
   noteNumbers,
   openingBalances,
@@ -41,7 +44,7 @@ test("a mistyped journal is caught by every check, for the same amount", () => {
     const error = j.amount - mistype(j.amount);
     assert.notEqual(error, 0);
     assert.equal(Math.abs(error) % 9, 0, j.id);
-    assert.deepEqual(Object.values(thisMonth({}, j.id).checks).map(Math.abs), Array(4).fill(Math.abs(error)), j.id);
+    assert.deepEqual(Object.values(thisMonth({}, { id: j.id, kind: "swapped" }).checks).map(Math.abs), Array(4).fill(Math.abs(error)), j.id);
   }
   assert.deepEqual([4_200, 110, 777, 5, 0].map(mistype), [2_400, 101, 786, 14, 9]);
 });
@@ -70,4 +73,26 @@ test("the sample month stays plausible", () => {
   for (const a of ["cash", "receivables", "inventories", "projects", "equipment"] as const) assert.ok(trial[a] > 0, a);
   for (const a of ["payables", "accrued", "taxDue", "termLoan", "advances"] as const) assert.ok(trial[a] < 0, a);
   assert.ok(values.assets > 0 && accounts.length > 30);
+});
+
+test("every mistake on every journal is caught by all four checks, or shows up in a comparison", () => {
+  const size = { zero: 9, missing: 1, sameSide: 2 } as const;
+  const right = thisMonth();
+  for (const j of journals)
+    for (const { id: kind } of mistakes) {
+      const m = thisMonth({}, { id: j.id, kind });
+      const off = Object.values(m.checks).map(Math.abs);
+      const found = finding(m, j, j.amount, kind);
+      if (kind === "twice" || kind === "account") {
+        assert.deepEqual(off, [0, 0, 0, 0], `${j.id} ${kind}`);
+        assert.equal(found.caught, false);
+        const a = focusOf(j);
+        assert.equal(Math.abs(m.trial[a] - right.trial[a]), j.amount, `${j.id} ${kind}`);
+      } else {
+        assert.equal(found.caught, true);
+        assert.equal(new Set(off).size, 1, `${j.id} ${kind}`);
+        assert.ok(off[0] > 0);
+        if (kind !== "swapped") assert.equal(off[0], j.amount * size[kind], `${j.id} ${kind}`);
+      }
+    }
 });

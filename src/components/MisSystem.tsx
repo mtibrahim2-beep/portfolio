@@ -4,7 +4,7 @@ import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { useMisMonth, type MisMonth } from "@/hooks/useMisMonth";
 import { accountName, journals, type Source } from "@/lib/mis";
-import { MisFlow, panelButton } from "./MisFlow";
+import { MisFlow, MistakePicker, panelButton } from "./MisFlow";
 import { MisReports } from "./MisReports";
 
 /*
@@ -21,7 +21,7 @@ function Journals({ mis }: { mis: MisMonth }) {
   return (
     <div className="min-w-0">
       <h3 className="text-title font-bold">1. Post the month</h3>
-      <p className="mt-2 text-small text-white/90">Change any amount, or pick a journal to follow it through the system.</p>
+      <p className="mt-2 text-small text-white/90">Change any amount, or pick a journal and make a mistake in it. Some mistakes get past the checks.</p>
       <div role="group" aria-label="Journal source" className="mt-4 grid grid-cols-2 gap-x-2 border-b border-navy-line">
         {sources.map((s) => (
           <button
@@ -66,9 +66,7 @@ function Journals({ mis }: { mis: MisMonth }) {
           })}
       </ul>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" aria-pressed={mis.wrong !== null} onClick={mis.toggleWrong} className={panelButton}>
-          {mis.wrong ? "Correct the mistake" : "Enter this one wrong"}
-        </button>
+        <MistakePicker mis={mis} />
         <button type="button" disabled={!mis.touched} onClick={mis.reset} className={panelButton}>
           <RotateCcw size={15} aria-hidden="true" />
           Reset the month

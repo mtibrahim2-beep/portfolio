@@ -1,9 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Check, TriangleAlert } from "lucide-react";
+import { Check, Search, TriangleAlert } from "lucide-react";
 import type { MisMonth } from "@/hooks/useMisMonth";
-import { accountName, noteNames, noteOf, type LineId } from "@/lib/mis";
+import { accountName, mistakes, noteNames, noteOf, type LineId, type MistakeId } from "@/lib/mis";
 import { Term } from "./Term";
 
 export const fmt = (n: number) => {
@@ -40,10 +40,14 @@ const headline: [string, LineId][] = [
 
 /** One journal followed through the system. `detailed` adds how each stage works and the control that guards it. */
 export function MisFlow({ mis, detailed = false }: { mis: MisMonth; detailed?: boolean }) {
-  const { month, base, active, amount, credited, wrong } = mis;
-  const pair = [active.debit, active.credit] as const;
+  const { month, base, active, amount, posted, mistake, found } = mis;
+  // A wrong account is shown next to the one it should have been.
+  const pair = [...new Set([active.debit, active.credit, posted.debit, posted.credit])];
   const notes = [...new Set(pair.map(noteOf))];
-  const off = Math.abs(month.checks.trial);
+  const sides = [
+    { side: "Debit", account: posted.debit, should: active.debit, entered: posted.amount },
+    { side: posted.credited < 0 ? "Debit" : "Credit", account: posted.credit, should: active.credit, entered: Math.abs(posted.credited) },
+  ];
 
   const steps: { name: string; meaning: string; how: string; control: string; body: ReactNode }[] = [
     {
@@ -53,14 +57,17 @@ export function MisFlow({ mis, detailed = false }: { mis: MisMonth; detailed?: b
       control: "Debits must equal credits.",
       body: (
         <>
-          <div className="flex justify-between gap-3 py-0.5">
-            <dt>Debit {accountName(active.debit)}</dt>
-            <dd>{fmt(amount)}</dd>
-          </div>
-          <div className="flex justify-between gap-3 py-0.5">
-            <dt>Credit {accountName(active.credit)}</dt>
-            <dd className={credited === amount ? "" : "font-semibold text-coral"}>{fmt(credited)}</dd>
-          </div>
+          {sides.map(({ side, account, should, entered }, i) => {
+            const bad = account !== should || entered !== amount || (i === 1 && side === "Debit");
+            return (
+              <div key={i} className={`flex justify-between gap-3 py-0.5 ${bad ? "font-semibold text-coral" : ""}`}>
+                <dt>
+                  {side} {accountName(account)}
+                </dt>
+                <dd className="shrink-0">{mistake === "twice" ? `2 × ${fmt(amount)}` : mistake === "missing" && i === 1 ? "Not posted" : fmt(entered)}</dd>
+              </div>
+            );
+          })}
         </>
       ),
     },
@@ -113,17 +120,25 @@ export function MisFlow({ mis, detailed = false }: { mis: MisMonth; detailed?: b
 
       <p
         role="status"
-        className={`mt-4 flex min-h-[4.25rem] items-start gap-2.5 rounded-md border px-3 py-2.5 text-small ${wrong ? "border-coral text-coral" : "border-jade/60 text-jade"}`}
+        className={`mt-4 flex min-h-[4.25rem] items-start gap-2.5 rounded-md border px-3 py-2.5 text-small ${
+          !found ? "border-jade/60 text-jade" : found.caught ? "border-coral text-coral" : "border-gold text-gold"
+        }`}
       >
-        {wrong ? (
+        {!found ? (
+          <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
+        ) : found.caught ? (
           <TriangleAlert size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
         ) : (
-          <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
+          <Search size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
         )}
         <span>
-          {wrong
-            ? `Caught. All four checks are out by ${fmt(off)}. It divides by 9, a common sign that two digits were swapped.`
-            : "All four checks agree: journals, trial balance, balance sheet and cash."}
+          {found ? (
+            <>
+              <strong>{found.caught ? "Caught by the checks." : "Needs a review."}</strong> {found.text}
+            </>
+          ) : (
+            "All four checks agree: journals, trial balance, balance sheet and cash."
+          )}
         </span>
       </p>
     </div>
@@ -131,4 +146,26 @@ export function MisFlow({ mis, detailed = false }: { mis: MisMonth; detailed?: b
 }
 
 export const panelButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-steel px-3.5 text-small font-medium leading-tight text-white transition-colors hover:border-white aria-pressed:border-coral aria-pressed:text-coral disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-steel px-3.5 text-small font-medium leading-tight text-white transition-colors hover:border-white disabled:opacity-50";
+
+/** Lets the visitor spoil the active journal and see what gives the mistake away. */
+export function MistakePicker({ mis }: { mis: MisMonth }) {
+  return (
+    <select
+      aria-label="Make a mistake in this journal"
+      value={mis.mistake ?? ""}
+      disabled={mis.amount === 0}
+      onChange={(e) => mis.setMistake((e.target.value || null) as MistakeId | null)}
+      className={`h-[46px] min-w-0 max-w-full cursor-pointer rounded-md border bg-navy px-3 text-base font-medium transition-colors hover:border-white disabled:opacity-50 sm:text-small ${
+        mis.mistake ? "border-gold text-gold" : "border-steel text-white"
+      }`}
+    >
+      <option value="">{mis.mistake ? "Fix the mistake" : "Make a mistake"}</option>
+      {mistakes.map((m) => (
+        <option key={m.id} value={m.id}>
+          {m.label}
+        </option>
+      ))}
+    </select>
+  );
+}

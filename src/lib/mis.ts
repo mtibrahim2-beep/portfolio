@@ -209,15 +209,90 @@ export function closeMonth(opening: Balances, postings: Posting[]): Month {
 export const lastMonth = closeMonth(firstOpening, journals.map((j) => ({ ...j, amount: j.before })));
 export const openingBalances = lastMonth.closing;
 
-/** This month with the visitor's amounts, and optionally one journal whose credit side was typed wrongly. */
-export function thisMonth(amounts: Readonly<Record<string, number>> = {}, wrong: string | null = null): Month {
+/* Mistakes a visitor can make. The first four break the entry, so the checks catch them. The last two still balance. */
+export const mistakes = [
+  { id: "swapped", label: "Swap two digits" },
+  { id: "zero", label: "Add an extra zero" },
+  { id: "missing", label: "Leave out the credit" },
+  { id: "sameSide", label: "Post two debits" },
+  { id: "twice", label: "Post it twice" },
+  { id: "account", label: "Use the wrong account" },
+] as const;
+export type MistakeId = (typeof mistakes)[number]["id"];
+export type Mistake = { id: string; kind: MistakeId };
+
+/** The account each one is easily confused with. */
+const lookalike: Partial<Record<Account, Account>> = {
+  revCrops: "revLivestock", revLivestock: "revCrops", revFisheries: "revCrops", penalty: "revCrops", bank: "penalty",
+  tradeSales: "inputSales", inputSales: "tradeSales", tradeCost: "inputCost", inputCost: "tradeCost",
+  fundsFinancing: "fundsTrading", fundsTrading: "fundsInputs", fundsInputs: "fundsTrading",
+  salaries: "general", general: "selling", selling: "general", depreciation: "amortisation", amortisation: "depreciation",
+  interest: "termLoan", tax: "general", termLoan: "interest", equipment: "general", projects: "receivables",
+  receivables: "advances", inventories: "equipment", advances: "payables", payables: "accrued", accrued: "payables",
+};
+
+/** The side of a journal worth looking at: its income or cost if it has one, otherwise the side that is not cash. */
+export function focusOf({ debit, credit }: Pick<Journal, "debit" | "credit">): Account {
+  if (isResult(debit)) return debit;
+  if (isResult(credit)) return credit;
+  return debit === "cash" ? credit : debit;
+}
+
+/** How a journal is posted, with or without a mistake in it. */
+export function post({ debit, credit }: Pick<Journal, "debit" | "credit">, amount: number, kind?: MistakeId): Required<Posting> {
+  const right = { debit, credit, amount, credited: amount };
+  switch (kind) {
+    case "swapped":
+      return { ...right, credited: mistype(amount) };
+    case "zero":
+      return { ...right, credited: amount * 10 };
+    case "missing":
+      return { ...right, credited: 0 };
+    case "sameSide":
+      return { ...right, credited: -amount };
+    case "twice":
+      return { ...right, amount: amount * 2, credited: amount * 2 };
+    case "account": {
+      const from = focusOf({ debit, credit });
+      const to = lookalike[from] ?? from;
+      return from === debit ? { ...right, debit: to } : { ...right, credit: to };
+    }
+    default:
+      return right;
+  }
+}
+
+/** This month with the visitor's amounts, and optionally one journal with a mistake in it. */
+export function thisMonth(amounts: Readonly<Record<string, number>> = {}, mistake: Mistake | null = null): Month {
   return closeMonth(
     openingBalances,
-    journals.map((j) => {
-      const amount = amounts[j.id] ?? j.amount;
-      return { debit: j.debit, credit: j.credit, amount, credited: j.id === wrong ? mistype(amount) : amount };
-    }),
+    journals.map((j) => post(j, amounts[j.id] ?? j.amount, j.id === mistake?.id ? mistake.kind : undefined)),
   );
+}
+
+/** What gives a mistake away. `caught` is false when all four checks still agree. */
+export function finding(month: Month, j: Journal, amount: number, kind: MistakeId): { caught: boolean; text: string } {
+  const show = (n: number) => Math.abs(n).toLocaleString("en-US");
+  const off = show(month.checks.trial);
+  switch (kind) {
+    case "swapped":
+      return { caught: true, text: `All four checks are out by ${off}. It divides by 9, a common sign that two digits were swapped.` };
+    case "zero":
+      return { caught: true, text: `All four checks are out by ${off}. Divided by 9, that is ${show(amount)}, a sign of an extra zero.` };
+    case "missing":
+      return { caught: true, text: `All four checks are out by ${off}, the full amount of this entry. One side was never posted.` };
+    case "sameSide":
+      return { caught: true, text: `All four checks are out by ${off}. Half of that is ${show(amount)}, a sign that both sides went in as debits.` };
+    default: {
+      const account = focusOf(j);
+      const name = accountName(account);
+      const why = kind === "twice" ? "a doubled entry still balances" : "both sides are still equal";
+      const how = isResult(account)
+        ? `Comparing with last month shows it: ${name} is ${show(month.trial[account])}, and was ${show(lastMonth.trial[account])}.`
+        : `Reconciling the account shows it: ${name} is out by ${show(amount)}.`;
+      return { caught: false, text: `The checks agree, because ${why}. ${how}` };
+    }
+  }
 }
 
 /** Swaps the first two neighbouring digits that differ, the classic typing slip. The error always divides by nine. */

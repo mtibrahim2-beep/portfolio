@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import { useMisMonth } from "@/hooks/useMisMonth";
-import { MisFlow, fmt, panelButton } from "./MisFlow";
+import { MisFlow, MistakePicker, fmt } from "./MisFlow";
 
 /** Journals that each reach the statements in a different way. */
 const picks = [
@@ -22,7 +22,7 @@ export function MisHero() {
     <figure className="on-navy rounded-lg p-4 shadow-raised sm:p-7">
       <figcaption>
         <span className="block font-display text-title font-bold leading-tight">The reporting system I built from scratch</span>
-        <span className="mt-1.5 block text-small text-white/90">Change a transaction and watch it reach the monthly statements.</span>
+        <span className="mt-1.5 block text-small text-white/90">Change a transaction, or make a mistake in it, and watch what reaches the monthly statements.</span>
       </figcaption>
 
       <div role="group" aria-label="Transaction" className="mt-4 grid grid-cols-3 gap-x-2 border-b border-navy-line">
@@ -65,9 +65,7 @@ export function MisHero() {
             <Plus size={16} aria-hidden="true" />
           </button>
         </div>
-        <button type="button" aria-pressed={mis.wrong !== null} onClick={mis.toggleWrong} className={panelButton}>
-          {mis.wrong ? "Correct it" : "Enter it wrong"}
-        </button>
+        <MistakePicker mis={mis} />
         {mis.touched ? (
           <button type="button" onClick={mis.reset} className="min-h-11 px-2 text-small text-mist underline underline-offset-4 hover:text-white">
             Reset
