@@ -179,14 +179,14 @@ function Stages() {
 
 function Choice<T extends string>({ label, options, value, onChange }: { label: string; options: [T, string][]; value: T; onChange: (v: T) => void }) {
   return (
-    <div role="group" aria-label={label} className="flex rounded-md border border-line-strong bg-white p-0.5 max-sm:w-full">
+    <div role="group" aria-label={label} className="flex rounded-md border border-line-strong bg-surface p-0.5 max-sm:w-full">
       {options.map(([id, name]) => (
         <button
           key={id}
           type="button"
           aria-pressed={id === value}
           onClick={() => onChange(id)}
-          className="min-h-11 rounded-sm px-3 text-small font-medium leading-tight text-navy transition-colors hover:bg-tint aria-pressed:bg-navy aria-pressed:text-white max-sm:flex-1 max-sm:px-1.5 sm:px-4"
+          className="min-h-11 rounded-sm px-3 text-small font-medium leading-tight text-ink transition-colors hover:bg-tint aria-pressed:bg-primary aria-pressed:text-on-primary max-sm:flex-1 max-sm:px-1.5 sm:px-4"
         >
           {name}
         </button>
@@ -248,7 +248,7 @@ function Statements() {
             aria-label="Period"
             value={index}
             onChange={(e) => setIndex(Number(e.target.value))}
-            className="figure h-12 min-w-0 rounded-md border border-line-strong bg-white px-3 text-small font-medium text-navy max-sm:flex-1 sm:w-52"
+            className="figure h-12 min-w-0 rounded-md border border-line-strong bg-surface px-3 text-small font-medium text-ink max-sm:flex-1 sm:w-52"
           >
             {list.map((p, i) => (
               <option key={p.label} value={i}>
@@ -263,7 +263,7 @@ function Statements() {
       </div>
 
       <div className="mt-8 grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
-        <div className="min-w-0 rounded-lg border border-line bg-white p-3 sm:p-6">
+        <div className="min-w-0 rounded-lg border border-line bg-surface p-3 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Choice label="Statement" options={statementNames} value={tab} onChange={setTab} />
             <button type="button" aria-pressed={every} onClick={() => setEvery(!every)} className="btn btn-secondary max-sm:w-full">
@@ -278,8 +278,8 @@ function Statements() {
             <table className="figure w-full text-caption sm:text-small">
               <caption className="pb-2 text-left text-caption text-slate-text">{name}, sample data, BDT thousands</caption>
               <thead>
-                <tr className="border-b-2 border-navy text-navy">
-                  <th scope="col" className="sticky left-0 bg-white py-2 text-left font-semibold">
+                <tr className="border-b-2 border-ink text-ink">
+                  <th scope="col" className="sticky left-0 bg-surface py-2 text-left font-semibold">
                     Line
                   </th>
                   {every
@@ -298,8 +298,8 @@ function Statements() {
               <tbody>
                 {statementRows[tab].map(({ label, id, kind }) =>
                   id ? (
-                    <tr key={label} className={kind ? "border-t border-line-strong font-semibold text-navy" : ""}>
-                      <th scope="row" className={`sticky left-0 bg-white py-2 text-left leading-snug ${kind ? "font-semibold" : "font-normal"} ${every ? "min-w-36 pr-2" : ""}`}>
+                    <tr key={label} className={kind ? "border-t border-line-strong font-semibold text-ink" : ""}>
+                      <th scope="row" className={`sticky left-0 bg-surface py-2 text-left leading-snug ${kind ? "font-semibold" : "font-normal"} ${every ? "min-w-36 pr-2" : ""}`}>
                         {label}
                       </th>
                       {every ? (
@@ -318,7 +318,7 @@ function Statements() {
                     </tr>
                   ) : (
                     <tr key={label}>
-                      <th scope="colgroup" colSpan={every ? list.length + 1 : 4} className="pb-1 pt-5 text-left font-display font-bold text-navy">
+                      <th scope="colgroup" colSpan={every ? list.length + 1 : 4} className="pb-1 pt-5 text-left font-display font-bold text-ink">
                         <span className="sticky left-0">{label}</span>
                       </th>
                     </tr>
@@ -331,7 +331,7 @@ function Statements() {
 
         <div className="space-y-8 lg:sticky lg:top-8">
           <section aria-labelledby="mis-checks">
-            <h4 id="mis-checks" className="font-display text-lg font-bold text-navy">
+            <h4 id="mis-checks" className="font-display text-lg font-bold text-ink">
               Checks, {period.short}
             </h4>
             <ul className="mt-3 space-y-3 text-small">
@@ -351,7 +351,7 @@ function Statements() {
             </ul>
           </section>
           <section aria-labelledby="mis-ratios">
-            <h4 id="mis-ratios" className="font-display text-lg font-bold text-navy">
+            <h4 id="mis-ratios" className="font-display text-lg font-bold text-ink">
               Ratios, {period.short}
             </h4>
             <dl className="figure mt-3 text-small">
@@ -363,7 +363,7 @@ function Statements() {
               ].map(([label, value]) => (
                 <div key={label} className="flex justify-between gap-4 border-t border-line py-2">
                   <dt>{label}</dt>
-                  <dd className="font-semibold text-navy">{value}</dd>
+                  <dd className="font-semibold text-ink">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -376,7 +376,7 @@ function Statements() {
 
 export function MisSystem() {
   return (
-    <section id="system" aria-labelledby="system-title" className="mt-section border-t-2 border-navy pt-8">
+    <section id="system" aria-labelledby="system-title" className="mt-section border-t-2 border-ink pt-8">
       <h2 id="system-title" className="text-section font-bold tracking-[-0.02em]">
         Inside the system
       </h2>

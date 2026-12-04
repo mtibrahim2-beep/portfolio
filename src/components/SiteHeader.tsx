@@ -6,6 +6,7 @@ import { BriefcaseBusiness, ChartColumn, Download, Layers, Mail, UserRound, type
 import { contact } from "@/content/contact";
 import { navigation, type NavId } from "@/content/navigation";
 import { profile } from "@/content/profile";
+import { ThemeToggle } from "./ThemeToggle";
 
 const icons: Record<NavId, LucideIcon> = {
   about: UserRound,
@@ -27,8 +28,11 @@ const navFor: Record<string, string> = {
 const reveal =
   "rail:opacity-0 rail:transition-opacity rail:group-hover/rail:opacity-100 rail:group-has-[:focus-visible]/rail:opacity-100";
 
+const action =
+  "inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap text-small font-semibold transition-colors -outline-offset-4 hover:text-gold lg:w-full lg:flex-col lg:justify-center lg:gap-1 lg:py-2 lg:text-[0.75rem] lg:font-medium lg:leading-none rail:flex-row rail:justify-start rail:gap-5 rail:pl-[1.6rem] rail:text-small";
+
 /**
- * A navy rail down the left on wide screens: icons only, opening over the page on hover or keyboard
+ * A dark rail down the left on wide screens: icons only, opening over the page on hover or keyboard
  * focus. Touch screens cannot hover, so there it keeps small labels. Below that, a slim top bar with the CV, and the same
  * sections in a bar along the bottom. `current` pins the highlighted item away from the homepage.
  */
@@ -85,16 +89,15 @@ export function SiteHeader({ current }: { current?: string }) {
         </ul>
       </nav>
 
-      <a
-        href={contact.cvPath}
-        download={contact.cvFileName}
-        className="inline-flex min-h-11 shrink-0 items-center gap-2 text-small font-semibold transition-colors hover:text-gold lg:w-full lg:flex-col lg:justify-center lg:gap-1 lg:py-2 lg:text-[0.75rem] lg:font-medium lg:leading-none -outline-offset-4 rail:flex-row rail:justify-start rail:gap-5 rail:whitespace-nowrap rail:pl-[1.6rem] rail:text-small"
-      >
-        <Download size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0 rail:size-[21px]" />
-        <span className={reveal}>
-          <span className="lg:sr-only rail:not-sr-only">Download </span>CV
-        </span>
-      </a>
+      <div className="flex items-center gap-1 lg:w-full lg:flex-col">
+        <ThemeToggle className={`${action} max-lg:w-11 max-lg:justify-center`} labelClassName={`max-lg:sr-only ${reveal}`} />
+        <a href={contact.cvPath} download={contact.cvFileName} className={action}>
+          <Download size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+          <span className={reveal}>
+            <span className="lg:sr-only rail:not-sr-only">Download </span>CV
+          </span>
+        </a>
+      </div>
     </header>
   );
 }

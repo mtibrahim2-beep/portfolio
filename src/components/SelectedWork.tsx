@@ -25,7 +25,7 @@ export function SelectedWork() {
           ))}
         </ul>
         <h3 className="mt-12 text-title font-bold tracking-[-0.015em]">More work</h3>
-        <ul className="mt-4 border-t-2 border-navy">
+        <ul className="mt-4 border-t-2 border-ink">
           {rest.slice(2).map((p) => (
             <ProjectRow key={p.id} project={p} />
           ))}

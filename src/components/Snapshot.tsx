@@ -4,17 +4,17 @@ import { SectionHeading } from "./SectionHeading";
 
 export function Snapshot() {
   return (
-    <section id="about" aria-labelledby="about-title" className="border-y border-line bg-white">
+    <section id="about" aria-labelledby="about-title" className="border-y border-line bg-surface">
       <div className="wrap py-section">
         <SectionHeading id="about-title" title="Professional snapshot" />
 
         <ul className="mt-10 grid grid-cols-2 gap-x-5 sm:gap-x-8 lg:grid-cols-4">
           {metrics.map((m) => (
-            <li key={m.label} className="border-t-2 border-navy pb-8 pt-4">
-              <p className="figure font-display text-[2.5rem] font-bold leading-none tracking-[-0.03em] text-navy sm:text-[3rem]">
+            <li key={m.label} className="border-t-2 border-ink pb-8 pt-4">
+              <p className="figure font-display text-[2.5rem] font-bold leading-none tracking-[-0.03em] text-ink sm:text-[3rem]">
                 {m.value}
               </p>
-              <p className="mt-3 font-semibold text-navy">{m.label}</p>
+              <p className="mt-3 font-semibold text-ink">{m.label}</p>
               <p className="mt-1 text-small text-slate-text">{m.context}</p>
             </li>
           ))}
@@ -32,7 +32,7 @@ export function Snapshot() {
             {about.facts.map((f) => (
               <div key={f.label} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-line py-3 text-small first:border-t">
                 <dt className="text-slate-text">{f.label}</dt>
-                <dd className="text-navy">{f.value}</dd>
+                <dd className="text-ink">{f.value}</dd>
               </div>
             ))}
           </dl>

@@ -68,7 +68,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
     <>
       <SiteHeader current="work" />
       <main id="main" className="wrap pb-section pt-8">
-        <Link href={`/#work-${project.id}`} className="inline-flex min-h-11 items-center gap-2 text-small font-semibold text-emerald-text hover:text-navy">
+        <Link href={`/#work-${project.id}`} className="inline-flex min-h-11 items-center gap-2 text-small font-semibold text-emerald-text hover:text-ink">
           <ArrowLeft size={16} aria-hidden="true" />
           All work
         </Link>
@@ -89,7 +89,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           <div>
             <dt className="text-slate-text">Role</dt>
             {rolesById(project.roles).map((r) => (
-              <dd key={r.id} className="font-medium text-navy">
+              <dd key={r.id} className="font-medium text-ink">
                 {r.title}
                 {r.partTime ? " (part-time)" : ""}
               </dd>
@@ -98,7 +98,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </div>
           <div>
             <dt className="text-slate-text">Role period</dt>
-            <dd className="figure font-medium text-navy">{periodOf(project.roles)}</dd>
+            <dd className="figure font-medium text-ink">{periodOf(project.roles)}</dd>
           </div>
           <div>
             <dt className="text-slate-text">Status</dt>
@@ -124,7 +124,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           <figure className="min-w-0 lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <div className="overflow-hidden rounded-lg border border-line lg:sticky lg:top-8">
               <ProjectVisual id={project.id} className="p-4 sm:p-9" />
-              <figcaption className="border-t border-line bg-white px-4 py-3 text-caption text-slate-text sm:px-9">
+              <figcaption className="border-t border-line bg-surface px-4 py-3 text-caption text-slate-text sm:px-9">
                 {project.caption}
               </figcaption>
             </div>
@@ -156,7 +156,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             <Part id="methods" title="Methods and tools">
               <ul className="flex flex-wrap gap-2 text-small">
                 {project.methods.map((m) => (
-                  <li key={m} className="rounded-sm border border-line bg-white px-3 py-1 text-navy">
+                  <li key={m} className="rounded-sm border border-line bg-surface px-3 py-1 text-ink">
                     {m}
                   </li>
                 ))}
@@ -166,7 +166,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <h2 id="outcome" className="text-title font-bold">
                 {project.outcome.label}
               </h2>
-              <p className="mt-2 max-w-[58ch] text-lg text-navy">{project.outcome.text}</p>
+              <p className="mt-2 max-w-[58ch] text-lg text-ink">{project.outcome.text}</p>
             </section>
             {project.id === "investor-reconciliation" ? (
               <p>
@@ -180,10 +180,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
         {project.id === "mis-reporting-framework" ? <MisSystem /> : null}
 
-        <div className="mt-section-minor flex flex-wrap items-end justify-between gap-x-10 gap-y-8 border-t-2 border-navy pt-6">
+        <div className="mt-section-minor flex flex-wrap items-end justify-between gap-x-10 gap-y-8 border-t-2 border-ink pt-6">
           <nav aria-label="More work">
             <p className="text-small text-slate-text">Next case study</p>
-            <Link href={`/work/${next.id}`} className="mt-1 inline-block py-1 font-display text-title font-bold text-navy hover:text-emerald-text">
+            <Link href={`/work/${next.id}`} className="mt-1 inline-block py-1 font-display text-title font-bold text-ink hover:text-emerald-text">
               {next.title}
             </Link>
           </nav>

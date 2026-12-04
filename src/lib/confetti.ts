@@ -1,4 +1,4 @@
-const COLORS = ["#c5a46d", "#5cc2a2", "#ffffff", "#a9b7c6"];
+const COLORS = ["#e0c379", "#79cdb3", "#ffffff", "#b8c0bb"];
 const DURATION = 1600;
 
 /** A short confetti burst drawn on a canvas, fired from the given point. Returns a cancel function. */

@@ -5,8 +5,8 @@ export function StatusTag({ status }: { status: Project["status"] }) {
   const done = status === "Delivered";
   return (
     <span
-      className={`inline-flex rounded-sm border px-2 py-0.5 text-caption font-medium text-navy ${
-        done ? "border-transparent bg-mint" : "border-gold bg-white"
+      className={`inline-flex rounded-sm border px-2 py-0.5 text-caption font-medium text-ink ${
+        done ? "border-transparent bg-mint" : "border-gold bg-surface"
       }`}
     >
       {status}

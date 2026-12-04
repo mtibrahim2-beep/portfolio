@@ -29,11 +29,11 @@ export function Contact() {
             <CvLink />
           </div>
         </div>
-        <dl className="border-t-2 border-navy lg:col-span-7">
+        <dl className="border-t-2 border-ink lg:col-span-7">
           {rows.map((r) => (
             <div key={r.label} className="grid grid-cols-[5.5rem_1fr] items-center gap-4 border-b border-line py-1 sm:py-3 sm:grid-cols-[9rem_1fr]">
               <dt className="text-small text-slate-text">{r.label}</dt>
-              <dd className="flex min-h-11 min-w-0 items-center text-navy sm:text-lg">
+              <dd className="flex min-h-11 min-w-0 items-center text-ink sm:text-lg">
                 {r.href ? (
                   <a
                     href={r.href}

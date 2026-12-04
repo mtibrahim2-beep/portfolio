@@ -21,7 +21,7 @@ function Points({ points, className }: { points: string[]; className: string }) 
 export function Experience() {
   const first = roles[roles.length - 1];
   return (
-    <section id="experience" aria-labelledby="experience-title" className="border-y border-line bg-white">
+    <section id="experience" aria-labelledby="experience-title" className="border-y border-line bg-surface">
       <div className="wrap grid grid-cols-1 gap-10 py-section lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-16">
@@ -30,7 +30,7 @@ export function Experience() {
               title="Professional experience"
               note={`${employer}, Dhaka, is ${employerDescription}.`}
             />
-            <p className="mt-4 font-semibold text-navy">
+            <p className="mt-4 font-semibold text-ink">
               Continuous since {monthYear(first.start)}, across four roles.
             </p>
           </div>
@@ -48,7 +48,7 @@ export function Experience() {
                 <span
                   aria-hidden="true"
                   className={`absolute left-0 top-1.5 size-3.5 rounded-full border-2 ${
-                    role.end === null ? "border-emerald bg-emerald" : "border-line-strong bg-white"
+                    role.end === null ? "border-emerald bg-emerald" : "border-line-strong bg-surface"
                   }`}
                 />
                 <p className="figure flex flex-wrap items-center gap-x-3 text-small text-slate-text">
@@ -61,7 +61,7 @@ export function Experience() {
 
                 {role.points.length > shown ? (
                   <details className="group mt-1">
-                    <summary className="inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-emerald-text hover:text-navy">
+                    <summary className="inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-emerald-text hover:text-ink">
                       More detail<span className="sr-only"> on {role.title}</span>
                       <ChevronDown size={16} aria-hidden="true" className="transition-transform group-open:rotate-180" />
                     </summary>

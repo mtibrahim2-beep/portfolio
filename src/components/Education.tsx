@@ -5,13 +5,13 @@ import { SectionHeading } from "./SectionHeading";
 export function Education() {
   const [degree, ...school] = education;
   return (
-    <section id="education" aria-labelledby="education-title" className="border-b border-line bg-white">
+    <section id="education" aria-labelledby="education-title" className="border-b border-line bg-surface">
       <div className="wrap grid grid-cols-1 gap-x-10 gap-y-6 pb-section-minor lg:grid-cols-12">
         <div className="lg:col-span-4">
           <SectionHeading id="education-title" title="Education" minor />
         </div>
         <div className="lg:col-span-8">
-          <article className="border-t-2 border-navy pt-5">
+          <article className="border-t-2 border-ink pt-5">
             <h3 className="text-title font-bold tracking-[-0.015em]">{degree.title}</h3>
             <p className="figure mt-1">
               {degree.school}, {degree.period}
@@ -21,7 +21,7 @@ export function Education() {
             </p>
             {degree.courses ? (
               <p className="mt-3 max-w-[66ch] text-small">
-                <span className="font-semibold text-navy">Relevant coursework: </span>
+                <span className="font-semibold text-ink">Relevant coursework: </span>
                 {degree.courses.join(", ")}.
               </p>
             ) : null}
@@ -32,7 +32,7 @@ export function Education() {
                 <h3 className="font-bold">{e.title}</h3>
                 <p className="mt-1 text-small">{e.school}</p>
                 <p className="figure mt-1 text-small text-slate-text">
-                  {e.period}, <span className="font-semibold text-navy">{e.result}</span>
+                  {e.period}, <span className="font-semibold text-ink">{e.result}</span>
                 </p>
               </li>
             ))}

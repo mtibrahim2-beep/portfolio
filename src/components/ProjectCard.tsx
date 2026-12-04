@@ -11,7 +11,7 @@ export function ProjectCard({ project, lead = false }: { project: Project; lead?
   return (
     <article
       id={`work-${project.id}`}
-      className={`group relative overflow-hidden rounded-lg border border-line bg-white transition-[border-color,box-shadow] focus-within:border-line-strong hover:border-line-strong hover:shadow-raised ${
+      className={`group relative overflow-hidden rounded-lg border border-line bg-surface transition-[border-color,box-shadow] focus-within:border-line-strong hover:border-line-strong hover:shadow-raised ${
         lead ? "lg:grid lg:grid-cols-2" : "lg:row-span-2 lg:grid lg:grid-rows-subgrid"
       }`}
     >
@@ -33,8 +33,8 @@ export function ProjectCard({ project, lead = false }: { project: Project; lead?
           <span className="block">{periodOf(project.roles)}</span>
         </p>
         <p className="mt-4">{project.description}</p>
-        <p className={lead ? "mt-4 font-display text-lg font-semibold text-navy" : "mt-3 text-small max-sm:hidden"}>
-          {lead ? null : <span className="font-semibold text-navy">{project.outcome.label}: </span>}
+        <p className={lead ? "mt-4 font-display text-lg font-semibold text-ink" : "mt-3 text-small max-sm:hidden"}>
+          {lead ? null : <span className="font-semibold text-ink">{project.outcome.label}: </span>}
           {project.outcome.text}
         </p>
         <p
@@ -55,7 +55,7 @@ export function ProjectRow({ project }: { project: Project }) {
       id={`work-${project.id}`}
       className="group relative grid grid-cols-1 gap-x-10 gap-y-2 border-b border-line py-4 lg:grid-cols-12 lg:py-5 lg:items-baseline"
     >
-      <h4 className="font-display text-lg font-bold leading-snug tracking-[-0.01em] text-navy lg:col-span-4">
+      <h4 className="font-display text-lg font-bold leading-snug tracking-[-0.01em] text-ink lg:col-span-4">
         <Link
           href={`/work/${project.id}`}
           className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-emerald group-hover:underline-offset-4"

@@ -24,12 +24,12 @@ function Heading({ title, note }: { title: string; note: string }) {
 
 function Mis() {
   const groups = [
-    { title: "Records", items: ["Ledgers", "Journals", "Schedules"], box: "border-line-strong bg-white" },
-    { title: "Framework", items: ["Templates", "Automation", "Checks"], box: "border-navy bg-navy text-white" },
+    { title: "Records", items: ["Ledgers", "Journals", "Schedules"], box: "border-line-strong bg-surface" },
+    { title: "Framework", items: ["Templates", "Automation", "Checks"], box: "border-primary bg-primary text-on-primary" },
     { title: "Pack", items: ["Balance Sheet", "Income Statement", "Schedules"], box: "border-emerald bg-mint" },
   ];
   return (
-    <div className="text-navy">
+    <div className="text-ink">
       <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-start gap-1 sm:gap-2">
         {groups.flatMap((g, i) => [
           i > 0 ? <ChevronRight key={`${g.title}-arrow`} size={16} aria-hidden="true" className="mt-[3.9rem] text-slate" /> : null,
@@ -48,7 +48,7 @@ function Mis() {
       <div className="mt-6 grid grid-cols-[3.5rem_1fr] items-center gap-x-3 gap-y-1.5 text-caption">
         <p className="col-span-2 font-semibold">Preparation time, indexed</p>
         <span>Before</span>
-        <span className="figure flex h-5 items-center justify-end bg-line-strong px-2 text-navy">100</span>
+        <span className="figure flex h-5 items-center justify-end bg-line-strong px-2 text-ink">100</span>
         <span>After</span>
         <span className="figure flex h-5 w-3/4 items-center justify-end bg-emerald px-2 text-white">75</span>
       </div>
@@ -174,7 +174,7 @@ function Matching() {
   const bank = receipts.reduce((t, r) => t + r.bank, 0);
   const record = receipts.reduce((t, r) => t + (r.record ?? 0), 0);
   return (
-    <div className="text-navy">
+    <div className="text-ink">
       <Heading title="Receipts against investor records" note="Sample, BDT" />
       <table className="figure w-full text-caption">
         <thead className="text-slate-text">
@@ -211,7 +211,7 @@ function Matching() {
           ))}
         </tbody>
         <tfoot className="font-semibold">
-          <tr className="border-t border-navy">
+          <tr className="border-t border-ink">
             <th scope="row" className="py-2 pl-1 text-left">
               Total
             </th>
@@ -235,13 +235,13 @@ const workflow = [
 
 function Workflow() {
   return (
-    <div className="text-navy">
+    <div className="text-ink">
       <Heading title="A control at every step" note="Generic example" />
       <ol className="text-caption">
         {workflow.map((w, i) => (
           <li key={w.step} className="relative grid grid-cols-[1.5rem_5rem_1fr] items-center gap-2 pb-3.5 last:pb-0 sm:grid-cols-[1.5rem_7rem_1fr]">
             {i < workflow.length - 1 ? <span aria-hidden="true" className="absolute bottom-0 left-[11px] top-5 w-0.5 bg-line-strong" /> : null}
-            <span className="figure relative flex size-6 items-center justify-center rounded-full bg-navy text-[0.75rem] font-semibold text-white">
+            <span className="figure relative flex size-6 items-center justify-center rounded-full bg-primary text-[0.75rem] font-semibold text-on-primary">
               {i + 1}
             </span>
             <span className="font-semibold">{w.step}</span>

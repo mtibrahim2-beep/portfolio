@@ -27,20 +27,16 @@ Open any page with `?customize`. The panel (`src/components/CustomizerPanel.tsx`
 only. To publish a look, copy its settings and move the values from `src/lib/theme.ts` into `globals.css`.
 
 ## Colour
+The owner chose Forest with Bricolage Grotesque headings in December 2026. Four colours (main #16301F, accent #A6572B,
+highlight #D9B65C, page #F7F8F4) feed `palette()` in `src/lib/theme.ts`, which works out every token for light and dark.
+Tests check contrast in both modes and that `globals.css` matches.
 
-| Token | Hex | Use |
-|---|---|---|
-| navy | #14283F | headings, primary button, analytical panels |
-| blue | #203F5C | secondary surfaces on navy, button hover |
-| emerald | #16866A | status, positive, focus ring |
-| page | #F7F8F6 | page background |
-| gold | #C5A46D | revenue, totals and anything needing attention; never bullets or labels |
-| slate | #64748B | icons and large text |
-
-The brief's slate and emerald measure 4.47:1 and 4.24:1 on the page background, just short of WCAG
-AA for body text. Small text therefore uses `slate-text` #55657A (5.59:1) and `emerald-text` #0F6B54
-(6.06:1). On navy: `mist` 7.31, `jade` 6.90, `coral` 7.21, gold 6.34.
+- `surface` is a card, `ink` is strong text and rules, `primary` and `on-primary` are solid buttons. These change with the mode.
+- `navy`, `blue`, `mist`, `steel`, `gold`, `jade` and `coral` belong to the dark panels and are the same in both modes. The
+  names predate Forest. Use `white` only there.
+- `jade` means good and `coral` means bad in every theme, whatever the accent.
+- The mode follows the device until the visitor uses the button in the header.
 
 ## Type
-Manrope for headings and large figures. Inter for text. Tabular numerals (`.figure`) wherever amounts
+Bricolage Grotesque for headings and large figures. Inter for text. Tabular numerals (`.figure`) wherever amounts
 line up in columns.
