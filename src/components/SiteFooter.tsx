@@ -1,4 +1,4 @@
-import { contact } from "@/content/contact";
+import { contact, cvs } from "@/content/contact";
 import { profile } from "@/content/profile";
 
 export function SiteFooter() {
@@ -21,11 +21,13 @@ export function SiteFooter() {
               LinkedIn<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
-          <li>
-            <a href={contact.cvPath} download={contact.cvFileName} className={link}>
-              Download CV
-            </a>
-          </li>
+          {cvs.map((cv) => (
+            <li key={cv.path}>
+              <a href={cv.path} download={cv.path.slice(1)} className={link}>
+                {cv.label}
+              </a>
+            </li>
+          ))}
           <li>
             <a href="#main" className={link}>
               Back to top

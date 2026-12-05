@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BriefcaseBusiness, ChartColumn, Download, Layers, Mail, UserRound, type LucideIcon } from "lucide-react";
-import { contact } from "@/content/contact";
 import { navigation, type NavId } from "@/content/navigation";
 import { profile } from "@/content/profile";
+import { CvLink } from "./CvLink";
 import { ThemeToggle } from "./ThemeToggle";
 
 const icons: Record<NavId, LucideIcon> = {
@@ -90,12 +90,12 @@ export function SiteHeader({ current }: { current?: string }) {
 
       <div className="flex items-center gap-1 lg:w-full lg:flex-col">
         <ThemeToggle className={`${action} max-lg:w-11 max-lg:justify-center`} labelClassName={`max-lg:sr-only ${reveal}`} />
-        <a href={contact.cvPath} download={contact.cvFileName} className={action}>
+        <CvLink className={action}>
           <Download size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
           <span className={reveal}>
             <span className="lg:sr-only rail:not-sr-only">Download </span>CV
           </span>
-        </a>
+        </CvLink>
       </div>
     </header>
   );
