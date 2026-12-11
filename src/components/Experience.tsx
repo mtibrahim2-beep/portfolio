@@ -46,7 +46,7 @@ export function Experience() {
             return (
               <li key={role.id} className="relative pb-9 pl-8 sm:pb-12 last:pb-0 sm:pl-10">
                 {i < roles.length - 1 ? (
-                  <span aria-hidden="true" className="reveal-thread absolute -bottom-1.5 left-1.5 top-3 w-0.5 bg-line" />
+                  <span aria-hidden="true" className="absolute -bottom-1.5 left-1.5 top-3 w-0.5 bg-line" />
                 ) : null}
                 <span
                   aria-hidden="true"
