@@ -53,7 +53,7 @@ export function SiteHeader({ current }: { current?: string }) {
   }, [current]);
 
   return (
-    <header className="group/rail on-navy sticky top-0 z-50 flex h-14 items-center justify-between px-gutter lg:fixed lg:inset-y-0 lg:left-0 lg:h-auto lg:w-rail lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:px-0 lg:py-5 rail:transition-[width,box-shadow] rail:duration-200 rail:hover:w-52 rail:hover:shadow-raised rail:has-[:focus-visible]:w-52">
+    <header className="site-nav group/rail on-navy sticky top-0 z-50 flex h-14 items-center justify-between px-gutter lg:fixed lg:inset-y-0 lg:left-0 lg:h-auto lg:w-rail lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:px-0 lg:py-5 rail:transition-[width,box-shadow] rail:duration-200 rail:hover:w-52 rail:hover:shadow-raised rail:has-[:focus-visible]:w-52">
       <Link
         href="/#top"
         aria-label={`TI, ${profile.shortName}, home`}
