@@ -183,10 +183,11 @@
   }
 
   /*
-   * The site rail and bars contrast with the page: dark on the light page, light on the dark one.
-   * In dark mode `ink` is the theme's near-white and `page` its deep shade, so customised themes follow.
+   * The site rail and bars, and the philosophy block, contrast with the page: dark on the light page,
+   * light on the dark one. In dark mode `ink` is the theme's near-white and `page` its deep shade,
+   * so customised themes follow.
    */
-  [data-theme="dark"] .site-nav {
+  [data-theme="dark"] :is(.site-nav, .flip-panel) {
     --color-white: var(--color-page);
     --color-mist: color-mix(in srgb, var(--color-page) 68%, var(--color-ink));
     --color-steel: color-mix(in srgb, var(--color-page) 50%, var(--color-ink));

@@ -2,7 +2,7 @@ import { philosophy } from "@/content/profile";
 
 export function Philosophy() {
   return (
-    <section id="philosophy" aria-labelledby="philosophy-title" className="on-navy">
+    <section id="philosophy" aria-labelledby="philosophy-title" className="flip-panel on-navy">
       <div className="wrap py-[clamp(4.5rem,10vw,9rem)]">
         <div className="text-mist">
           <h2 id="philosophy-title" className="text-lg font-semibold">
