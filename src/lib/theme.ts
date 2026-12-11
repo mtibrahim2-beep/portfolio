@@ -102,7 +102,8 @@ function light({ accent, page: paper }: Colours, navy: string) {
     emerald,
     "emerald-text": until(emerald, black, 4.8, page, tint, mint),
     line: mix(page, navy, 0.12),
-    "line-strong": until(mix(navy, white, 0.6), black, 3.05, white),
+    // Outlines on buttons and inputs sit on the page as well as on cards, so they clear 3:1 on both.
+    "line-strong": until(mix(navy, white, 0.6), black, 3.05, white, page),
     primary: navy,
     "primary-hover": mix(navy, white, 0.13),
     "on-primary": white,

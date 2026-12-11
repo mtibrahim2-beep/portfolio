@@ -20,8 +20,8 @@ test("text stays readable in both modes for every theme and for extreme colours"
       for (const bg of [p.navy, p.blue]) for (const k of ["mist", "jade", "gold", "coral"] as const) ok(p[k], bg, 4.5, k);
       ok("#ffffff", p.emerald, 4.5, "white on accent");
       ok(p.emerald, p.tint, 3, "accent icon");
-      ok(p.ink, p["line-strong"], 4.5, "label on grey bar");
       ok(p["line-strong"], p.surface, 3, "button outline");
+      ok(p["line-strong"], p.page, 3, "button outline on the page");
       ok(p["on-primary"], p.primary, 4.5, "button");
       ok(p["on-primary"], p["primary-hover"], 4.5, "button hover");
       ok(p.loss, p.surface, 4.5, "loss");

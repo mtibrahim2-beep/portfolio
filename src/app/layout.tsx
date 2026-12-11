@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Sans } from "next/font/google";
 import { Customizer } from "@/components/Customizer";
 import { contact } from "@/content/contact";
 import { profile } from "@/content/profile";
@@ -9,7 +9,7 @@ import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], display: "swap" });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const plex = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -32,7 +32,7 @@ export const viewport: Viewport = { themeColor: original.main };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning data-scroll-behavior="smooth" className={`${bricolage.variable} ${inter.variable} antialiased`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning data-scroll-behavior="smooth" className={`${bricolage.variable} ${plex.variable} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

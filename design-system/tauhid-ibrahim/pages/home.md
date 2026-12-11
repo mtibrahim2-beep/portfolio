@@ -44,7 +44,7 @@ Tests check contrast in both modes and that `globals.css` matches.
 - The mode follows the device until the visitor uses the button in the header.
 
 ## Type
-Bricolage Grotesque for headings and large figures. Inter for text. Tabular numerals (`.figure`) wherever amounts
+Bricolage Grotesque for headings and large figures. IBM Plex Sans for text. Tabular numerals (`.figure`) wherever amounts
 line up in columns.
 - **Few words first.** The first screen is name, title, current role, one sentence and the actions. The 25% result appears only in
   the snapshot, the experience list and the MIS case study. Tools live inside the expertise section.
