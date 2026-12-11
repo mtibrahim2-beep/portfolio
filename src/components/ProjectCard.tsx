@@ -11,13 +11,13 @@ export function ProjectCard({ project, lead = false }: { project: Project; lead?
   return (
     <article
       id={`work-${project.id}`}
-      className={`group relative overflow-hidden rounded-lg border border-line bg-surface transition-[border-color,box-shadow] focus-within:border-line-strong hover:border-line-strong hover:shadow-raised ${
+      className={`group relative overflow-clip rounded-lg border border-line bg-surface transition-[border-color,box-shadow] focus-within:border-line-strong hover:border-line-strong hover:shadow-raised ${
         lead ? "lg:grid lg:grid-cols-2" : "lg:row-span-2 lg:grid lg:grid-rows-subgrid"
       }`}
     >
       <ProjectVisual
         id={project.id}
-        className={`border-line p-4 max-lg:border-b sm:p-7 ${lead ? "lg:border-r lg:p-10" : "max-sm:hidden lg:border-b"}`}
+        className={`reveal-print border-line p-4 max-lg:border-b sm:p-7 ${lead ? "lg:border-r lg:p-10" : "max-sm:hidden lg:border-b"}`}
       />
       <div className={`flex flex-col p-5 sm:p-7 ${lead ? "lg:justify-center lg:p-10" : ""}`}>
         <div>

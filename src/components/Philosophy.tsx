@@ -9,8 +9,8 @@ export function Philosophy() {
             Professional philosophy
           </h2>
         </div>
-        <span aria-hidden="true" className="double-rule mt-6 w-24 text-gold sm:w-32" />
-        <p className="mt-10 max-w-[24ch] font-display text-[clamp(2rem,1rem+4.2vw,5rem)] font-bold leading-[1.05] tracking-[-0.03em] [text-wrap:balance]">
+        <span aria-hidden="true" className="double-rule reveal-rule mt-6 w-24 text-gold sm:w-32" />
+        <p className="reveal-ink mt-10 max-w-[24ch] font-display text-[clamp(2rem,1rem+4.2vw,5rem)] font-bold leading-[1.05] tracking-[-0.03em] [text-wrap:balance]">
           {philosophy.statement}
         </p>
         <p className="mt-12 max-w-[58ch] text-lg text-mist">{philosophy.support}</p>
