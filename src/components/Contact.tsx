@@ -37,7 +37,7 @@ export function Contact() {
                 {r.href ? (
                   <a
                     href={r.href}
-                    className="text-link min-w-0 py-2 [overflow-wrap:anywhere]"
+                    className="link text-emerald-text min-w-0 py-2 [overflow-wrap:anywhere]"
                     {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   >
                     {r.value}

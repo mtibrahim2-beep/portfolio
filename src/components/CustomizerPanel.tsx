@@ -85,21 +85,21 @@ export default function CustomizerPanel({ storageKey, onTurnOff }: { storageKey:
               <h2 className="text-[17px] font-bold">Customise the design</h2>
               <p className="mt-0.5 text-[13px] text-slate-text">Only you see these changes, in this browser.</p>
             </div>
-            <button type="button" aria-label="Close the design panel" onClick={close} className="-mr-2 -mt-2 grid size-11 shrink-0 place-items-center rounded-md text-ink hover:bg-tint">
+            <button type="button" aria-label="Close the design panel" onClick={close} className="btn btn-ghost btn-square -mr-2 -mt-2 shrink-0 text-ink">
               <X size={18} aria-hidden="true" />
             </button>
           </div>
 
-          <fieldset className="mt-4">
-            <legend className="font-semibold text-ink">Theme</legend>
-            <div className="mt-2 grid grid-cols-2 gap-2">
+          <fieldset className="fieldset mt-3 p-0">
+            <legend className="fieldset-legend text-[14px] text-ink">Theme</legend>
+            <div className="grid grid-cols-2 gap-2">
               {themes.map((t) => (
                 <button
                   key={t.name}
                   type="button"
                   aria-pressed={colours.every(([k]) => look[k] === t.colours[k])}
                   onClick={() => change(t.colours)}
-                  className="flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-2.5 text-left text-ink hover:bg-tint aria-pressed:border-ink aria-pressed:font-semibold aria-pressed:ring-1 aria-pressed:ring-ink"
+                  className="btn btn-outline justify-start px-2.5 text-left text-[14px] font-normal text-ink aria-pressed:border-ink! aria-pressed:font-semibold aria-pressed:ring-1 aria-pressed:ring-ink"
                 >
                   <span aria-hidden="true" className="flex overflow-hidden rounded-sm">
                     {[t.colours.main, t.colours.accent, t.colours.highlight].map((c) => (
@@ -112,30 +112,30 @@ export default function CustomizerPanel({ storageKey, onTurnOff }: { storageKey:
             </div>
           </fieldset>
 
-          <fieldset className="mt-5">
-            <legend className="font-semibold text-ink">Your own colours</legend>
-            <div className="mt-2 grid grid-cols-4 gap-2">
+          <fieldset className="fieldset mt-2 p-0">
+            <legend className="fieldset-legend text-[14px] text-ink">Your own colours</legend>
+            <div className="grid grid-cols-4 gap-2">
               {colours.map(([k, name]) => (
                 <label key={k} className="text-[12px] text-ink">
                   <input
                     type="color"
                     value={look[k]}
                     onChange={(e) => change({ [k]: e.target.value })}
-                    className="mb-1 block h-11 w-full cursor-pointer rounded-md border border-line-strong bg-surface p-1"
+                    className="input mb-1 block h-11 w-full cursor-pointer p-1"
                   />
                   {name}
                 </label>
               ))}
             </div>
-            <p className="mt-2 text-[13px] text-slate-text">Shades adjust themselves so text stays readable. The page colour is for light mode.</p>
+            <p className="label mt-1 whitespace-normal text-[13px] text-slate-text">Shades adjust themselves so text stays readable. The page colour is for light mode.</p>
           </fieldset>
 
-          <label className="mt-5 block font-semibold text-ink">
-            Heading font
+          <label className="fieldset mt-2 p-0">
+            <span className="fieldset-legend text-[14px] text-ink">Heading font</span>
             <select
               value={fonts.some((f) => f.id === look.font) ? look.font : "bricolage"}
               onChange={(e) => change({ font: e.target.value })}
-              className="mt-2 block h-11 w-full rounded-md border border-line-strong bg-surface px-2.5 font-normal"
+              className="select w-full text-[14px]"
             >
               {fonts.map((f) => (
                 <option key={f.id} value={f.id}>
@@ -146,16 +146,16 @@ export default function CustomizerPanel({ storageKey, onTurnOff }: { storageKey:
           </label>
 
           {choices.map(([k, name, options]) => (
-            <fieldset key={k} className="mt-5">
-              <legend className="font-semibold text-ink">{name}</legend>
-              <div className="mt-2 grid grid-cols-3 rounded-md border border-line-strong p-0.5">
+            <fieldset key={k} className="fieldset mt-2 p-0">
+              <legend className="fieldset-legend text-[14px] text-ink">{name}</legend>
+              <div className="join w-full">
                 {options.map((o) => (
                   <button
                     key={o}
                     type="button"
                     aria-pressed={look[k] === o}
                     onClick={() => change({ [k]: o })}
-                    className="min-h-11 rounded-sm capitalize text-ink hover:bg-tint aria-pressed:bg-primary aria-pressed:text-on-primary"
+                    className={`btn join-item flex-1 text-[14px] font-normal capitalize ${look[k] === o ? "btn-primary" : "btn-outline"}`}
                   >
                     {o}
                   </button>
@@ -168,10 +168,10 @@ export default function CustomizerPanel({ storageKey, onTurnOff }: { storageKey:
             <button type="button" onClick={copy} className="btn btn-primary col-span-2">
               Copy settings
             </button>
-            <button type="button" onClick={() => change(original)} className="btn btn-secondary">
+            <button type="button" onClick={() => change(original)} className="btn btn-outline">
               Reset
             </button>
-            <button type="button" onClick={onTurnOff} className="btn btn-secondary">
+            <button type="button" onClick={onTurnOff} className="btn btn-outline">
               Turn off
             </button>
           </div>

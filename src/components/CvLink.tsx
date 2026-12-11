@@ -17,7 +17,7 @@ const margin = 8;
  * A "Download CV" button that opens a small menu of the two CVs. The menu is a popover, so it sits above everything,
  * including the narrow side rail that would otherwise clip it, and closes on Escape or a click elsewhere.
  */
-export function CvLink({ className = "btn btn-secondary", children }: Props) {
+export function CvLink({ className = "btn btn-outline", children }: Props) {
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -70,16 +70,16 @@ export function CvLink({ className = "btn btn-secondary", children }: Props) {
           setOpen(isOpen);
           if (isOpen) place();
         }}
-        className="fixed m-0 w-64 rounded-md border border-line bg-surface p-1.5 text-ink shadow-raised [inset:auto]"
+        className="fixed m-0 w-64 rounded-box border border-line bg-base-100 p-0 text-ink shadow-raised [inset:auto]"
       >
-        <ul>
+        <ul className="menu w-full p-1.5">
           {cvs.map((cv) => (
             <li key={cv.path}>
               <a
                 href={cv.path}
                 download={cv.path.slice(1)}
                 onClick={() => menu.current?.hidePopover()}
-                className="flex min-h-11 items-start gap-3 rounded-sm px-3 py-2 transition-colors hover:bg-tint focus-visible:bg-tint"
+                className="flex min-h-11 items-start gap-3 px-3 py-2"
               >
                 <Download size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-emerald-text" />
                 <span>

@@ -158,7 +158,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             <Part id="methods" title="Methods and tools">
               <ul className="flex flex-wrap gap-2 text-small">
                 {project.methods.map((m) => (
-                  <li key={m} className="rounded-sm border border-line bg-surface px-3 py-1 text-ink">
+                  <li key={m} className="badge h-auto border-line bg-surface px-3 py-1 text-small text-ink">
                     {m}
                   </li>
                 ))}
@@ -172,7 +172,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </section>
             {project.id === "investor-reconciliation" ? (
               <p>
-                <Link href="/#reconciliation" className="btn btn-secondary">
+                <Link href="/#reconciliation" className="btn btn-outline">
                   Try a bank reconciliation yourself
                 </Link>
               </p>

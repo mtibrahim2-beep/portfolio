@@ -11,7 +11,7 @@ export function ProjectCard({ project, lead = false }: { project: Project; lead?
   return (
     <article
       id={`work-${project.id}`}
-      className={`group relative overflow-hidden rounded-lg border border-line bg-surface transition-[border-color,box-shadow] focus-within:border-line-strong hover:border-line-strong hover:shadow-raised ${
+      className={`card group relative overflow-hidden border border-line bg-base-100 transition-[border-color,box-shadow] focus-within:border-line-strong hover:border-line-strong hover:shadow-raised ${
         lead ? "lg:grid lg:grid-cols-2" : "lg:row-span-2 lg:grid lg:grid-rows-subgrid"
       }`}
     >
@@ -19,11 +19,11 @@ export function ProjectCard({ project, lead = false }: { project: Project; lead?
         id={project.id}
         className={`border-line p-4 max-lg:border-b sm:p-7 ${lead ? "lg:border-r lg:p-10" : "max-sm:hidden lg:border-b"}`}
       />
-      <div className={`flex flex-col p-5 sm:p-7 ${lead ? "lg:justify-center lg:p-10" : ""}`}>
+      <div className={`card-body gap-0 p-5 text-base sm:p-7 ${lead ? "lg:justify-center lg:p-10" : ""}`}>
         <div>
           <StatusTag status={project.status} />
         </div>
-        <h3 className={`mt-3 font-bold tracking-[-0.02em] ${lead ? "text-title lg:text-[1.875rem] lg:leading-tight" : "text-title"}`}>
+        <h3 className={`card-title mt-3 block font-bold tracking-[-0.02em] ${lead ? "text-title lg:text-[1.875rem] lg:leading-tight" : "text-title"}`}>
           <Link href={`/work/${project.id}`} className="after:absolute after:inset-0 after:rounded-lg">
             {project.title}
           </Link>

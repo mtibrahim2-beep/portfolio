@@ -1,4 +1,81 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+  exclude: rootcolor, rootscrollgutter, scrollbar;
+}
+
+/*
+ * daisyUI's two themes are names for the site's own tokens below, so its components follow the light and dark modes
+ * and anything the Customizer changes. The token values themselves come from palette() in src/lib/theme.ts.
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: var(--color-surface);
+  --color-base-200: var(--color-page);
+  --color-base-300: var(--color-tint);
+  --color-base-content: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-content: var(--color-on-primary);
+  --color-secondary: var(--color-emerald);
+  --color-secondary-content: #ffffff;
+  --color-accent: var(--color-gold);
+  --color-accent-content: #16301f;
+  --color-neutral: var(--color-ink);
+  --color-neutral-content: var(--color-page);
+  --color-info: var(--color-blue);
+  --color-info-content: #ffffff;
+  --color-success: var(--color-emerald);
+  --color-success-content: #ffffff;
+  --color-warning: var(--color-gold);
+  --color-warning-content: #16301f;
+  --color-error: var(--color-loss);
+  --color-error-content: var(--color-on-primary);
+  --radius-selector: var(--radius-sm);
+  --radius-field: var(--radius-md);
+  --radius-box: var(--radius-lg);
+  --size-selector: 0.25rem;
+  --size-field: 0.275rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: var(--color-surface);
+  --color-base-200: var(--color-page);
+  --color-base-300: var(--color-tint);
+  --color-base-content: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-content: var(--color-on-primary);
+  --color-secondary: var(--color-emerald);
+  --color-secondary-content: #ffffff;
+  --color-accent: var(--color-gold);
+  --color-accent-content: #16301f;
+  --color-neutral: var(--color-ink);
+  --color-neutral-content: var(--color-page);
+  --color-info: var(--color-blue);
+  --color-info-content: #ffffff;
+  --color-success: var(--color-emerald);
+  --color-success-content: #ffffff;
+  --color-warning: var(--color-gold);
+  --color-warning-content: #16301f;
+  --color-error: var(--color-loss);
+  --color-error-content: var(--color-on-primary);
+  --radius-selector: var(--radius-sm);
+  --radius-field: var(--radius-md);
+  --radius-box: var(--radius-lg);
+  --size-selector: 0.25rem;
+  --size-field: 0.275rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
 
 @custom-variant dark (&:where([data-theme="dark"] *));
 /* Wide screens with a mouse: the rail shows icons only and opens on hover or keyboard focus. */
@@ -238,56 +315,9 @@
     border-bottom: 3px double currentColor;
   }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.625rem 1.125rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius-md);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    line-height: 1.2;
-    white-space: nowrap;
-    transition-property: background-color, border-color, color;
-    transition-duration: var(--default-transition-duration);
-  }
-
-  /* Every button gives a little when pressed. */
-  button:active:not(:disabled),
-  .btn:active {
+  /* Every button gives a little when pressed. daisyUI's .btn has its own press. */
+  button:active:not(:disabled, .btn) {
     translate: 0 1px;
-  }
-
-  .btn-primary {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-  }
-  .btn-primary:hover {
-    background: var(--color-primary-hover);
-  }
-
-  .btn-secondary {
-    border-color: var(--color-line-strong);
-    color: var(--color-ink);
-  }
-  .btn-secondary:hover {
-    border-color: var(--color-ink);
-    background: var(--color-surface);
-  }
-
-  .text-link {
-    color: var(--color-emerald-text);
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  }
-  .text-link:hover {
-    text-decoration-color: currentColor;
   }
 
   .part-time-bar {
@@ -322,5 +352,27 @@
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow !important;
+  }
+}
+
+/* daisyUI buttons at the site's type size, with the quieter outline for secondary actions. */
+@utility btn {
+  font-size: var(--text-small);
+  gap: 0.5rem;
+}
+@utility btn-outline {
+  &:not(:hover, :active, .btn-active) {
+    border-color: var(--color-line-strong);
+  }
+}
+
+/* Links carry a light underline that firms up on hover. */
+@utility link {
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  &:hover {
+    text-decoration-color: currentColor;
   }
 }

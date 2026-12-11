@@ -156,7 +156,7 @@ export function MistakePicker({ mis }: { mis: MisMonth }) {
       value={mis.mistake ?? ""}
       disabled={mis.amount === 0}
       onChange={(e) => mis.setMistake((e.target.value || null) as MistakeId | null)}
-      className={`h-[46px] min-w-0 max-w-full cursor-pointer rounded-md border bg-navy px-3 text-base font-medium transition-colors hover:border-white disabled:opacity-50 sm:text-small ${
+      className={`select h-[46px] w-auto min-w-0 max-w-full cursor-pointer bg-navy pl-3 text-base font-medium transition-colors hover:border-white disabled:opacity-50 sm:text-small ${
         mis.mistake ? "border-gold text-gold" : "border-steel text-white"
       }`}
     >

@@ -5,12 +5,12 @@ export function SiteFooter() {
   const link = "inline-flex min-h-11 items-center text-mist transition-colors hover:text-white";
   return (
     <footer className="on-navy text-small max-lg:border-b max-lg:border-navy-line">
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8">
-        <div>
+      <div className="wrap footer items-center gap-y-3 py-8 text-small sm:footer-horizontal sm:justify-between">
+        <aside>
           <p className="font-display font-bold">{profile.name}</p>
           <p className="text-mist">{profile.title}</p>
-        </div>
-        <ul className="flex flex-wrap gap-x-6">
+        </aside>
+        <ul className="flex flex-wrap gap-x-6 sm:justify-self-end">
           <li>
             <a href={`mailto:${contact.email}`} className={link}>
               Email

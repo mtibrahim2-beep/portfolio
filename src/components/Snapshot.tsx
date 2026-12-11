@@ -10,13 +10,13 @@ export function Snapshot() {
 
         <ul className="mt-10 grid grid-cols-2 gap-x-5 sm:gap-x-8 lg:grid-cols-4">
           {metrics.map((m) => (
-            <li key={m.label} className="pb-8">
+            <li key={m.label} className="stat content-start gap-0 border-0 px-0 pb-8 pt-0">
               <span aria-hidden="true" className="double-rule mb-5 text-ink" />
-              <p className="figure font-display text-[2.75rem] font-extrabold leading-none tracking-[-0.04em] text-ink sm:text-[3.5rem] xl:text-[4.25rem]">
+              <p className="stat-value figure font-display text-[2.75rem] font-extrabold leading-none tracking-[-0.04em] text-ink sm:text-[3.5rem] xl:text-[4.25rem]">
                 {m.value}
               </p>
-              <p className="mt-3 font-semibold text-ink">{m.label}</p>
-              <p className="mt-1 text-small text-slate-text">{m.context}</p>
+              <p className="stat-title mt-3 whitespace-normal text-base font-semibold text-ink">{m.label}</p>
+              <p className="stat-desc mt-1 whitespace-normal text-small text-slate-text">{m.context}</p>
             </li>
           ))}
         </ul>

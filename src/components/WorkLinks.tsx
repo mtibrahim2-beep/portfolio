@@ -8,7 +8,7 @@ export function WorkLinks({ ids, className = "" }: { ids: ProjectId[]; className
         .filter((p) => ids.includes(p.id))
         .map((p) => (
           <li key={p.id}>
-            <Link href={`/work/${p.id}`} className="text-link inline-flex min-h-11 items-center lg:min-h-8">
+            <Link href={`/work/${p.id}`} className="link text-emerald-text inline-flex min-h-11 items-center lg:min-h-8">
               {p.shortTitle}
             </Link>
           </li>

@@ -33,7 +33,7 @@ export function Hero() {
               Explore My Work
             </a>
             <CvLink />
-            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
               LinkedIn
               <ExternalLink size={15} aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>

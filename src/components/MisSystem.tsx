@@ -57,7 +57,7 @@ function Journals({ mis }: { mis: MisMonth }) {
                   value={amount.toLocaleString("en-US")}
                   onFocus={() => mis.select(j.id)}
                   onChange={(e) => mis.setAmount(j.id, Number(e.target.value.replace(/\D/g, "")))}
-                  className={`figure h-11 w-20 shrink-0 rounded-sm border bg-navy px-2 text-right text-base sm:text-small ${
+                  className={`input figure h-11 w-20 shrink-0 rounded-selector bg-navy px-2 text-right shadow-none text-base sm:text-small ${
                     amount === j.amount ? "border-steel text-white" : "border-gold font-semibold text-gold"
                   }`}
                 />
